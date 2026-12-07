@@ -107,6 +107,9 @@
   #project-titin-i27, #project-trka { --accent: #e3afd1; }
   #project-2mx4 { --accent: #bcc0fa; }
   #project-membrane { --accent: #e4bf82; }
+  #project-lactoferrin { --accent: #dcd2ec; }
+  #project-abl1 { --accent: #e4afd4; }
+  #project-hemoglobin { --accent: #acc5f6; }
 
   .project h2 {
     max-width: 31ch;
@@ -164,15 +167,13 @@
 
   .project > video,
   .project > .portfolio-image,
-  .project > .filled-grid,
-  .project > .images,
-  .project > .video-grid {
+  .project > .filled-grid {
     margin-block: clamp(20px, 3vw, 32px);
   }
 
   .project > :last-child { margin-bottom: 0; }
 
-  .filled-grid, .images, .video-grid {
+  .filled-grid {
     display: grid;
     gap: var(--gap);
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -466,6 +467,128 @@
   .lightbox-zoom[aria-pressed="true"] { cursor: zoom-out; }
   .lightbox-zoom[aria-pressed="true"] img { transform: scale(2); }
 
+  .project-index {
+    display: flex;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--line);
+    font: 500 .78rem/1.45 var(--sans);
+  }
+
+  .project-index > strong {
+    color: var(--muted);
+    font-size: .71rem;
+    letter-spacing: .085em;
+    text-transform: uppercase;
+  }
+
+  .project-index ul,
+  .project-references ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-index a,
+  .project-references a {
+    display: block;
+    padding: 5px 9px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--copy);
+    text-decoration: none;
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .project-index a:hover {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--lavender);
+  }
+
+  .project > .project-media,
+  .project > .project-media-grid { margin-block: clamp(20px, 3vw, 32px); }
+
+  .project-media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .project-media { min-width: 0; }
+
+  .project-media figcaption {
+    max-width: 87ch;
+    margin-top: 9px;
+    color: var(--muted);
+    font: 400 .83rem/1.55 var(--sans);
+  }
+
+  .project-details {
+    margin-top: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+  }
+
+  .project-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    color: var(--accent);
+    font: 580 .89rem/1.45 var(--sans);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .project-details summary::-webkit-details-marker { display: none; }
+  .project-details summary:hover { color: var(--text); }
+
+  .project-details summary::after {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    margin-right: 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    content: "";
+  }
+
+  .project-details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .project-details[open] summary { border-radius: 8px 8px 0 0; }
+
+  .project-details-content {
+    padding: 13px 16px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .project-details-content p { font-size: .98rem; line-height: 1.68; }
+  .project-details-content > :last-child { margin-bottom: 0; }
+
+  .project-details-content .project-media { max-width: 760px; }
+
+  .project-references {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 7px 12px;
+    margin-top: 15px;
+    font: 480 .77rem/1.45 var(--sans);
+  }
+
+  .project-references > strong { color: var(--muted); font-size: .74rem; }
+  .project-references a { border-color: var(--line); color: var(--accent); }
+  .project-references a:hover { border-color: var(--accent); background: var(--surface); }
+
   @media (max-width: 640px) {
     #project-jacs .filled-grid {
       aspect-ratio: auto;
@@ -480,7 +603,11 @@
     #project-jacs .filled-grid > :first-child { aspect-ratio: 4428 / 4878; }
     #project-jacs .filled-grid > :nth-child(2) { aspect-ratio: 4 / 3; }
     #project-jacs .filled-grid > :nth-child(n+3) { aspect-ratio: 4 / 3; }
-    #project-atp-synthase .filled-grid, .video-grid { grid-template-columns: minmax(0, 1fr); }
+    #project-atp-synthase .filled-grid { grid-template-columns: minmax(0, 1fr); }
+    .project-index { flex-direction: column; }
+    .project-index ul { column-gap: 4px; }
+    .project-index a { padding-inline: 7px; }
+    .project-media-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .titin-showcase {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas: "video video" "start end";
@@ -506,6 +633,21 @@
 
 <main class="portfolio-container">
   <div class="feed">
+    <nav class="project-index" aria-label="Jump to a project">
+      <strong>Projects</strong>
+      <ul>
+        <li><a href="#project-jacs">JACS cover</a></li>
+        <li><a href="#project-adk">Adenosine kinase</a></li>
+        <li><a href="#project-titin-i27">Titin I27</a></li>
+        <li><a href="#project-2mx4">4E-BP2</a></li>
+        <li><a href="#project-atp-synthase">ATP synthase</a></li>
+        <li><a href="#project-trka">TrkA</a></li>
+        <li><a href="#project-membrane">Secretin receptor</a></li>
+        <li><a href="#project-lactoferrin">Lactoferrin</a></li>
+        <li><a href="#project-abl1">Imatinib and ABL1</a></li>
+        <li><a href="#project-hemoglobin">Hemoglobin</a></li>
+      </ul>
+    </nav>
 
     <!-- JACS COVER PROJECT -->
     <div class="project" id="project-jacs">
@@ -514,27 +656,46 @@
 
       <p>I created a molecular illustration for a research project from the Vahidi Lab at the University of Guelph that was submitted for consideration as cover artwork for the Journal of the American Chemical Society. The project focused on the bacterial proteasome activator (Bpa) and used the PDB structure 8RGX.</p>
 
+      <figure class="project-media">
+        <div class="filled-grid">
+          <a class="portfolio-image" href="JACS_Final_600DPI.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="JACS_Final_600DPI.png" alt="Final JACS cover artwork" width="4428" height="4878" loading="eager" fetchpriority="high" decoding="async">
+          </a>
+          <a class="portfolio-image" href="Machine_Modeled.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="Machine_Modeled.png" alt="3D modeled mass spectrometry machine" width="894" height="827" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio-image" href="Progress_1.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="Progress_1.png" alt="Progress of JACS visualization" width="1123" height="808" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio-image" href="Progress_2.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="Progress_2.png" alt="Progress of JACS visualization" width="957" height="957" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <figcaption>The final cover submission alongside my instrument model and two work-in-progress renders.</figcaption>
+      </figure>
+
       <p>I modeled the mass spectrometry machine from reference photographs and built the scene around the protein structure. I imported the protein from the PDB, then worked on the protein materials and colours, lighting, volumetrics, and the overall composition. I also UV-unwrapped the modeled machine so I could control its surfaces and materials more precisely.</p>
 
       <p>I built separate scene layers for the machine, protein, and hologram so they could be adjusted independently. The machine and background were rendered in Eevee, while the protein was rendered in Cycles for more detailed lighting and reflections. I also incorporated a scientific graph supplied by the research team and revised the artwork based on their feedback before preparing the final high-resolution version.</p>
 
-      <div class="filled-grid">
-        <a class="portfolio-image" href="JACS_Final_600DPI.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="JACS_Final_600DPI.png" alt="Final JACS cover artwork" width="4428" height="4878" loading="eager" fetchpriority="high" decoding="async">
-        </a>
-        <a class="portfolio-image" href="Machine_Modeled.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="Machine_Modeled.png" alt="3D modeled mass spectrometry machine" width="894" height="827" loading="lazy" decoding="async">
-        </a>
-        <a class="portfolio-image" href="Progress_1.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="Progress_1.png" alt="Progress of JACS visualization" width="1123" height="808" loading="lazy" decoding="async">
-        </a>
-        <a class="portfolio-image" href="Progress_2.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="Progress_2.png" alt="Progress of JACS visualization" width="957" height="957" loading="lazy" decoding="async">
-        </a>
-      </div>
-
       <div class="finding">
         <p>Project Note: This was my first molecular visualization project created directly with a research lab, including developing the visual concept, responding to scientific feedback, and preparing the final artwork for journal submission.</p>
+      </div>
+
+      <details class="project-details">
+        <summary>The science behind the cover</summary>
+        <div class="project-details-content">
+          <p>The research team combined cryo-electron microscopy, which shows what the protein assemblies look like, with charge detection mass spectrometry, which helps distinguish complexes by mass. I wanted both methods to come through in the image. The protein structure gives the scene its focal point, and the instrument model and the lab’s graph bring the measurement into view.</p>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://www.rcsb.org/structure/8RGX">PDB 8RGX · structural reference</a></li>
+          <li><a href="https://doi.org/10.1021/jacs.6c09027">Davis et al. · JACS paper</a></li>
+          <li><a href="https://www.vahidilab.ca/">Vahidi Lab · University of Guelph</a></li>
+        </ul>
       </div>
     </div>
 
@@ -659,6 +820,23 @@
           <strong>Interpreting the result:</strong> this is a steered simulation, so the external pulling drives the extension shown. It visualizes the structural response along this particular simulated trajectory; it does not establish an unforced unfolding timescale or predict exactly how titin behaves in muscle.
         </div>
       </div>
+
+      <details class="project-details">
+        <summary>How to read the pulling sequence</summary>
+        <div class="project-details-content">
+          <p>The 30-second animation plays back 9 ns of simulated time. The starting still shows the compact NMR-derived model. In the ending still you can see which stretches have been pulled out and which part of the structure is still compact.</p>
+          <p>Single-molecule force-clamp experiments have also pulled on I27 to investigate how it unfolds under load. The linked study gives experimental context for the question I explored in GROMACS.</p>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://www.rcsb.org/structure/1TIT">PDB 1TIT · starting structure</a></li>
+          <li><a href="https://doi.org/10.1073/pnas.98.2.468">Oberhauser et al. · force-clamp study</a></li>
+          <li><a href="https://manual.gromacs.org/current/reference-manual/special/pulling.html">GROMACS · pulling methods</a></li>
+        </ul>
+      </div>
     </div>
 
     <!-- 2MX4 / IDP PROJECT -->
@@ -672,18 +850,41 @@
 
       <p>For the final look, I used subsurface scattering and procedural roughness variation to move away from a basic plastic material and create a more detailed, photorealistic appearance. The visual style is intentionally artistic, while the underlying structural models come from the deposited PDB entry.</p>
 
-      <div class="video-grid">
-  <video autoplay loop muted playsinline controls preload="none" width="1700" height="1250">
-          <source src="2MX4_360.mp4" type="video/mp4">
-        </video>
-  
-        <video autoplay loop muted playsinline controls preload="none" width="1360" height="1000">
-          <source src="2MX4_Left-Right_Pan.mp4" type="video/mp4">
-        </video>
+      <div class="project-media-grid">
+        <figure class="project-media">
+          <video autoplay loop muted playsinline controls preload="none" width="1700" height="1250"
+            aria-labelledby="ensemble-orbit-caption">
+            <source src="2MX4_360.mp4" type="video/mp4">
+          </video>
+          <figcaption id="ensemble-orbit-caption">360° view of the NMR ensemble.</figcaption>
+        </figure>
+        <figure class="project-media">
+          <video autoplay loop muted playsinline controls preload="none" width="1360" height="1000"
+            aria-labelledby="ensemble-pan-caption">
+            <source src="2MX4_Left-Right_Pan.mp4" type="video/mp4">
+          </video>
+          <figcaption id="ensemble-pan-caption">Side-to-side view of the same conformers.</figcaption>
+        </figure>
       </div>
 
       <div class="finding">
         <p>Project Note: The animation is a visual representation of the differences between the deposited conformers, rather than a claim that the protein follows that exact sequence as a real-time trajectory.</p>
+      </div>
+
+      <details class="project-details">
+        <summary>What phosphorylation changes in 4E-BP2</summary>
+        <div class="project-details-content">
+          <p>The 2MX4 ensemble covers a 45-residue fragment of human 4E-BP2 with phosphates at Thr37 and Thr46. In the original study, phosphorylation helped that region form a four-stranded beta sheet. The fold partly buries a segment 4E-BP2 uses to bind eIF4E.</p>
+          <p>I came back to Thr37 and Thr46 as a reference control for my <a href="#project-adk">AlphaFold phosphorylation screen</a>.</p>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://www.rcsb.org/structure/2MX4">PDB 2MX4 · 20 NMR conformers</a></li>
+          <li><a href="https://doi.org/10.1038/nature13999">Bah et al. · phosphorylation and folding</a></li>
+        </ul>
       </div>
     </div>
 
@@ -692,9 +893,13 @@
       <h2>Animating Different States of F1Fo-ATP Synthase</h2>
       <div class="meta">PDB: 5ARE, 5ARI, 5FIL · Molecular Nodes · Blender Geometry Nodes · Cycles</div>
 
-      <video autoplay loop muted playsinline controls preload="none" width="1600" height="1600">
-        <source src="atp_synthase_rotation.mp4" type="video/mp4">
-      </video>
+      <figure class="project-media">
+        <video autoplay loop muted playsinline controls preload="none" width="1600" height="1600"
+          aria-labelledby="atp-video-caption">
+          <source src="atp_synthase_rotation.mp4" type="video/mp4">
+        </video>
+        <figcaption id="atp-video-caption">Three cryo-EM states connected in a looping animation.</figcaption>
+      </figure>
 
       <p>I used three different PDB structures of mammalian F1Fo-ATP synthase to create a visualization of how its structure changes between different states. I brought the structures into Blender using Molecular Nodes and created a smooth transition between them.</p>
 
@@ -702,22 +907,44 @@
 
       <p>One of the main technical challenges was making the animation loop smoothly. I synchronized the structural animation, membrane movement, and volumetric effects so the final frame connects back to the first without an obvious jump.</p>
 
-      <div class="filled-grid">
-        <a class="portfolio-image" href="pan_shot.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="pan_shot.png" alt="ATP synthase in a mitochondrial membrane" width="2592" height="1458" loading="lazy" decoding="async">
-        </a>
-        <a class="portfolio-image" href="far_shot.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="far_shot.png" alt="Wide ATP synthase composition" width="1458" height="2160" loading="lazy" decoding="async">
-        </a>
-      </div>
+      <figure class="project-media">
+        <div class="filled-grid">
+          <a class="portfolio-image" href="pan_shot.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="pan_shot.png" alt="ATP synthase in a mitochondrial membrane" width="2592" height="1458" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio-image" href="far_shot.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="far_shot.png" alt="Wide ATP synthase composition" width="1458" height="2160" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <figcaption>Two compositions showing the enzyme in the membrane scene I built in Blender.</figcaption>
+      </figure>
 
       <div class="finding">
         <p>Blender Note: I used procedural systems for the membrane and environment so that I could control the animation without manually placing and animating every molecule.</p>
       </div>
 
-      <a class="portfolio-image" href="nodes.png" data-portfolio-lightbox aria-haspopup="dialog">
-        <img src="nodes.png" alt="Geometry Nodes setup for ATP synthase membrane" width="1312" height="1114" loading="lazy" decoding="async">
-      </a>
+      <details class="project-details">
+        <summary>The structural states and the Blender node setup</summary>
+        <div class="project-details-content">
+          <p>States 1b, 2b, and 3b are cryo-EM snapshots of bovine mitochondrial ATP synthase. Its central rotor connects the membrane-embedded F<sub>o</sub> region to the catalytic F<sub>1</sub> region. I interpolated between the three snapshots in Blender and set the pacing to make their relationship easy to follow in a loop.</p>
+          <figure class="project-media">
+            <a class="portfolio-image" href="nodes.png" data-portfolio-lightbox aria-haspopup="dialog">
+              <img src="nodes.png" alt="Geometry Nodes setup for ATP synthase membrane" width="1312" height="1114" loading="lazy" decoding="async">
+            </a>
+            <figcaption>The Geometry Nodes setup for the membrane. Select the image to inspect the node graph.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://www.rcsb.org/structure/5ARE">PDB 5ARE · state 1b</a></li>
+          <li><a href="https://www.rcsb.org/structure/5ARI">PDB 5ARI · state 2b</a></li>
+          <li><a href="https://www.rcsb.org/structure/5FIL">PDB 5FIL · state 3b</a></li>
+          <li><a href="https://doi.org/10.7554/eLife.10180">Zhou et al. · cryo-EM study</a></li>
+        </ul>
+      </div>
     </div>
 
     <!-- TRKA -->
@@ -729,12 +956,31 @@
 
       <p>I used a Geometry Nodes setup to instance the lipids instead of building each one separately. I also adjusted the material and lighting to give the membrane a translucent appearance while keeping the moving protein easy to see.</p>
 
-      <video autoplay loop muted playsinline controls preload="none" width="1600" height="1000">
-        <source src="TrkA_Dynamics.mp4" type="video/mp4">
-      </video>
+      <figure class="project-media">
+        <video autoplay loop muted playsinline controls preload="none" width="1600" height="1000"
+          aria-labelledby="trka-video-caption">
+          <source src="TrkA_Dynamics.mp4" type="video/mp4">
+        </video>
+        <figcaption id="trka-video-caption">TrkA trajectory playback with a translucent view of the surrounding bilayer.</figcaption>
+      </figure>
 
       <div class="finding">
         <p>Blender Note: I found that low-poly Ico Spheres with smooth shading worked better for the membrane when using subsurface scattering in Cycles, while also keeping the scene manageable to render.</p>
+      </div>
+
+      <details class="project-details">
+        <summary>What comes from the trajectory</summary>
+        <div class="project-details-content">
+          <p>TrkA is a membrane receptor that responds to nerve growth factor. I used an existing simulation for the molecular coordinates and worked on how that motion reads in a render. Molecular Nodes brought the trajectory into Blender, where I could tune the size, shading, and translucency of the lipid instances around the receptor.</p>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://www.uniprot.org/uniprotkb/P04629/entry">UniProt P04629 · TrkA background</a></li>
+          <li><a href="https://bradyajohnston.github.io/MolecularNodes/tutorials/trajectories.html">Molecular Nodes · trajectory import</a></li>
+        </ul>
       </div>
     </div>
 
@@ -747,16 +993,41 @@
 
       <p>I then created the membrane procedurally using Blender Geometry Nodes. The system scatters lipid molecules across a curved surface and gives them controlled movement, creating a dynamic look without using a full physics simulation. The protein remains anchored while the surrounding lipid tails move.</p>
 
-      <video autoplay loop muted playsinline controls preload="none" width="2560" height="1440">
-        <source src="Membrane_Video.mp4" type="video/mp4">
-      </video>
+      <div class="project-media-grid">
+        <figure class="project-media">
+          <video autoplay loop muted playsinline controls preload="none" width="2560" height="1440"
+            aria-labelledby="secretin-video-caption">
+            <source src="Membrane_Video.mp4" type="video/mp4">
+          </video>
+          <figcaption id="secretin-video-caption">Procedural motion in the lipids surrounding the receptor.</figcaption>
+        </figure>
 
-      <a class="portfolio-image" href="Membrane_Far.png" data-portfolio-lightbox aria-haspopup="dialog">
-        <img src="Membrane_Far.png" alt="Secretin receptor in a lipid bilayer" width="3840" height="2160" loading="lazy" decoding="async">
-      </a>
+        <figure class="project-media">
+          <a class="portfolio-image" href="Membrane_Far.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="Membrane_Far.png" alt="Secretin receptor in a lipid bilayer" width="3840" height="2160" loading="lazy" decoding="async">
+          </a>
+          <figcaption>A wider look at the curved bilayer and the repeated receptor models.</figcaption>
+        </figure>
+      </div>
 
       <div class="finding">
         <p>Blender Note: Geometry Nodes let me create the membrane procedurally, making it easier to control the density and movement of the lipids without making the Blender scene unnecessarily heavy.</p>
+      </div>
+
+      <details class="project-details">
+        <summary>How I positioned the receptor in the membrane</summary>
+        <div class="project-details-content">
+          <p>PDB 6WZG captures the human secretin receptor bound to secretin and the G protein Gs. I used the OPM orientation as a guide for seating the transmembrane helices in the bilayer. The shape of the surrounding membrane and the number of copies in the wide shot come from the Blender scene.</p>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://www.rcsb.org/structure/6WZG">PDB 6WZG · receptor complex</a></li>
+          <li><a href="https://opm.phar.umich.edu/proteins?search=6wzg">OPM · membrane orientation</a></li>
+          <li><a href="https://doi.org/10.1038/s41467-020-17791-4">Dong et al. · receptor structure study</a></li>
+        </ul>
       </div>
     </div>
 
@@ -769,16 +1040,40 @@
 
       <p>I used a custom material to control how light passes through the structure, then built a dark studio environment with rim lighting to highlight the outer shapes of the alpha-helices and beta-sheets. The animation was rendered in Cycles for more realistic reflections and light behavior.</p>
 
-      <video autoplay loop muted playsinline controls preload="none" width="1920" height="1080">
-        <source src="Lactoferrin_Animation.mp4" type="video/mp4">
-      </video>
+      <div class="project-media-grid">
+        <figure class="project-media">
+          <video autoplay loop muted playsinline controls preload="none" width="1920" height="1080"
+            aria-labelledby="lactoferrin-video-caption">
+            <source src="Lactoferrin_Animation.mp4" type="video/mp4">
+          </video>
+          <figcaption id="lactoferrin-video-caption">Cinematic fly-through of the glass-shaded model.</figcaption>
+        </figure>
 
-      <a class="portfolio-image" href="Lactoferrin_Cinematic_Zoom.png" data-portfolio-lightbox aria-haspopup="dialog">
-        <img src="Lactoferrin_Cinematic_Zoom.png" alt="Close-up cinematic render of lactoferrin" width="6000" height="3375" loading="lazy" decoding="async">
-      </a>
+        <figure class="project-media">
+          <a class="portfolio-image" href="Lactoferrin_Cinematic_Zoom.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="Lactoferrin_Cinematic_Zoom.png" alt="Close-up cinematic render of lactoferrin" width="6000" height="3375" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Macro still showing how the glass shader catches light on the molecular geometry.</figcaption>
+        </figure>
+      </div>
 
       <div class="finding">
         <p>Blender Note: This project was mainly an experiment in molecular rendering and lighting. I wanted to see how far I could push a molecular structure toward a cinematic visual style.</p>
+      </div>
+
+      <details class="project-details">
+        <summary>The iron-bound structure and the glass look</summary>
+        <div class="project-details-content">
+          <p>I used the 2.2 Å X-ray structure of human lactoferrin with iron bound in each of its two lobes. In the render, glass makes overlapping parts of the model harder to separate. I used the dark background and bright edges to keep the geometry readable as the camera moved closer.</p>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://www.rcsb.org/structure/1LFG">PDB 1LFG · iron-bound lactoferrin</a></li>
+          <li><a href="https://doi.org/10.1107/S0907444994013521">Lactoferrin crystallography paper</a></li>
+        </ul>
       </div>
     </div>
 
@@ -791,25 +1086,53 @@
 
       <p>I also used ChimeraX measurement tools to examine a hydrogen bond between imatinib and the Thr315 residue. Thr315 is an important position associated with imatinib resistance, which made the structure especially interesting to investigate.</p>
 
-      <video autoplay loop muted playsinline controls preload="none" width="1338" height="810">
-        <source src="ABL1_imatinib_360.mp4" type="video/mp4">
-      </video>
+      <figure class="project-media">
+        <video autoplay loop muted playsinline controls preload="none" width="1338" height="810"
+          aria-labelledby="abl1-video-caption">
+          <source src="ABL1_imatinib_360.mp4" type="video/mp4">
+        </video>
+        <figcaption id="abl1-video-caption">A rotation of the crystal structure locating imatinib in the ABL1 kinase domain.</figcaption>
+      </figure>
 
-      <div class="images">
-        <a class="portfolio-image" href="ABL1_imatinib_wide.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="ABL1_imatinib_wide.png" alt="Wide view of ABL1 bound to imatinib" width="1339" height="811" loading="lazy" decoding="async">
-        </a>
-        <a class="portfolio-image" href="ABL1_imatinib_closeup.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="ABL1_imatinib_closeup.png" alt="Close-up of imatinib binding pocket" width="1339" height="811" loading="lazy" decoding="async">
-        </a>
+      <div class="project-media-grid">
+        <figure class="project-media">
+          <a class="portfolio-image" href="ABL1_imatinib_wide.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="ABL1_imatinib_wide.png" alt="Wide view of ABL1 bound to imatinib" width="1339" height="811" loading="lazy" decoding="async">
+          </a>
+          <figcaption>The binding pocket in the context of the whole kinase domain.</figcaption>
+        </figure>
+        <figure class="project-media">
+          <a class="portfolio-image" href="ABL1_imatinib_closeup.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="ABL1_imatinib_closeup.png" alt="Close-up of imatinib binding pocket" width="1339" height="811" loading="lazy" decoding="async">
+          </a>
+          <figcaption>A closer view of how imatinib fits into the pocket.</figcaption>
+        </figure>
       </div>
 
-      <a class="portfolio-image" href="ABL1_Thr315_distance.png" data-portfolio-lightbox aria-haspopup="dialog">
-        <img src="ABL1_Thr315_distance.png" alt="Thr315 interaction with imatinib" width="1339" height="811" loading="lazy" decoding="async">
-      </a>
+      <figure class="project-media">
+        <a class="portfolio-image" href="ABL1_Thr315_distance.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="ABL1_Thr315_distance.png" alt="Thr315 interaction with imatinib" width="1339" height="811" loading="lazy" decoding="async">
+        </a>
+        <figcaption>The yellow dashed line shows my ChimeraX measurement of about 3.0 Å between Thr315 and imatinib.</figcaption>
+      </figure>
 
       <div class="finding">
         <p>ChimeraX Note: I used the structure and measurement tools in ChimeraX to examine the drug-binding pocket and highlight the location of Thr315.</p>
+      </div>
+
+      <details class="project-details">
+        <summary>Reading the Thr315 measurement</summary>
+        <div class="project-details-content">
+          <p>Thr315 sits at the edge of the binding pocket and is often called the gatekeeper residue. The dashed line measures the distance between the two marked atoms in one experimental structure. That view makes the geometry of the contact visible. Binding strength would require a separate measurement.</p>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://www.rcsb.org/structure/2HYY">PDB 2HYY · imatinib-bound ABL1</a></li>
+          <li><a href="https://doi.org/10.1107/S0907444906047287">Cowan-Jacob et al. · structural study</a></li>
+        </ul>
       </div>
     </div>
 
@@ -820,23 +1143,49 @@
 
       <p>I wanted to explore how the confidence of an AlphaFold prediction can change across different parts of a protein. I used the human hemoglobin beta subunit and coloured the model in ChimeraX using its predicted confidence values.</p>
 
-      <p>Most of the main protein structure had very high confidence, while the flexible N-terminal region had lower confidence. This gave me a simple example of how a prediction can be strong in one part of a protein while being less certain in another.</p>
+      <p>Most of the main protein structure had very high confidence, while the N-terminal region had lower confidence. This gave me a simple example of how a prediction can be strong in one part of a protein while being less certain in another.</p>
 
-      <video autoplay loop muted playsinline controls preload="none" width="1338" height="810">
-        <source src="hemoglobin_beta_360_rotation.mp4" type="video/mp4">
-      </video>
+      <figure class="project-media">
+        <video autoplay loop muted playsinline controls preload="none" width="1338" height="810"
+          aria-labelledby="hemoglobin-video-caption">
+          <source src="hemoglobin_beta_360_rotation.mp4" type="video/mp4">
+        </video>
+        <figcaption id="hemoglobin-video-caption">A rotation of one predicted beta chain, coloured by AlphaFold confidence.</figcaption>
+      </figure>
 
-      <div class="images">
-        <a class="portfolio-image" href="full_structure_plddt.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="full_structure_plddt.png" alt="Hemoglobin beta with AlphaFold confidence mapping" width="1339" height="811" loading="lazy" decoding="async">
-        </a>
-        <a class="portfolio-image" href="nterminus_low_confidence.png" data-portfolio-lightbox aria-haspopup="dialog">
-          <img src="nterminus_low_confidence.png" alt="Low-confidence N-terminal region of hemoglobin beta" width="1339" height="811" loading="lazy" decoding="async">
-        </a>
+      <div class="project-media-grid">
+        <figure class="project-media">
+          <a class="portfolio-image" href="full_structure_plddt.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="full_structure_plddt.png" alt="Hemoglobin beta with AlphaFold confidence mapping" width="1339" height="811" loading="lazy" decoding="async">
+          </a>
+          <figcaption>The full chain, with the higher-confidence globin core in dark blue.</figcaption>
+        </figure>
+        <figure class="project-media">
+          <a class="portfolio-image" href="nterminus_low_confidence.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="nterminus_low_confidence.png" alt="Low-confidence N-terminal region of hemoglobin beta" width="1339" height="811" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Close-up of the lower-confidence N-terminal segment in lighter colours.</figcaption>
+        </figure>
       </div>
 
       <div class="finding">
-        <p>Key Observation: The main globin structure showed much higher confidence than the flexible N-terminal end, making the confidence information visible directly on the structure.</p>
+        <p>Key Observation: The main globin structure showed much higher confidence than the N-terminal end, making the confidence information visible directly on the structure.</p>
+      </div>
+
+      <details class="project-details">
+        <summary>How to read the pLDDT colours</summary>
+        <div class="project-details-content">
+          <p>pLDDT is AlphaFold's confidence score for the local geometry around each residue. The shift from dark blue to yellow in the close-up marks where that confidence drops. I use the colour map to see where to be more cautious about the predicted coordinates. Establishing how the region moves would take separate evidence.</p>
+        </div>
+      </details>
+
+      <div class="project-references">
+        <strong>References</strong>
+        <ul>
+          <li><a href="https://alphafold.ebi.ac.uk/entry/AF-P68871-F1">AlphaFold DB · hemoglobin beta model</a></li>
+          <li><a href="https://www.uniprot.org/uniprotkb/P68871/entry">UniProt P68871 · sequence</a></li>
+          <li><a href="https://alphafold.ebi.ac.uk/faq">AlphaFold DB · confidence scores</a></li>
+        </ul>
       </div>
     </div>
 
@@ -912,6 +1261,8 @@
       if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
+      zoom.setAttribute("aria-pressed", "false");
+      picture.style.transformOrigin = "";
       picture.alt = link.querySelector("img").alt;
       picture.src = link.href;
       dialog.showModal();
@@ -941,8 +1292,7 @@
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => {
-      zoom.setAttribute("aria-pressed", "false");
-      picture.style.transformOrigin = "";
+      if (dialog.open) return;
       picture.removeAttribute("src");
       opener?.focus({ preventScroll: true });
       opener = undefined;
