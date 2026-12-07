@@ -13,380 +13,483 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leon Trajkovski | Structural Biology Portfolio</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #0d0d0d; color: #e8e8e8; font-family: 'Georgia', serif; }
+  :root {
+    color-scheme: dark;
+    --paper: #100f13;
+    --surface: #18161d;
+    --canvas: #09090c;
+    --line: #302b36;
+    --text: #f1edf3;
+    --copy: #d4cdd8;
+    --muted: #a9a0b0;
+    --aqua: #9ad8d4;
+    --lavender: #d5b7fa;
+    --sans: system-ui, "Segoe UI", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --gutter: clamp(18px, 4.8vw, 68px);
+    --radius: 12px;
+    --gap: clamp(10px, 1.4vw, 16px);
+  }
 
-  /* HEADER STYLES */
-  header {
-    padding: 80px 40px 50px;
-    border-bottom: 1px solid #1a1a1a;
-    max-width: 1200px;
-    margin: 0 auto;
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 750px 490px at 80% 0, #242031 0%, transparent 98%),
+      var(--paper);
+    color: var(--text);
+    font-family: var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(h1, h2, h3, p, figure, dl, dd) { margin: 0; }
+  :where(img, video) { display: block; max-width: 100%; }
+  :where(a, button, summary, video):focus-visible {
+    outline: 2px solid var(--lavender);
+    outline-offset: 4px;
+  }
+
+  .header-content,
+  .feed {
+    width: min(1080px, calc(100% - var(--gutter) * 2));
+    margin-inline: auto;
   }
 
   .header-content {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 22px 36px;
+    padding: clamp(38px, 7.1vw, 96px) 0 clamp(26px, 4.1vw, 50px);
+    border-bottom: 1px solid var(--line);
   }
 
-  .header-text { flex: 1; }
-
   header h1 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 2.2rem;
-    font-weight: 300;
-    letter-spacing: 5px;
-    color: #ffffff;
+    font: 350 clamp(1.48rem, 4.1vw, 2.65rem)/1.1 var(--sans);
+    letter-spacing: .15em;
   }
 
   header p {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     margin-top: 12px;
-    color: #666;
-    font-size: 0.85rem;
-    letter-spacing: 2px;
+    color: var(--muted);
+    font: 500 .72rem/1.6 var(--sans);
+    letter-spacing: .10em;
     text-transform: uppercase;
   }
 
-  /* BACK BUTTON NAVIGATION */
   .back-btn {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 0.8rem;
-    color: #555;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid #494052;
+    border-radius: 8px;
+    color: var(--copy);
+    background: #17141d;
+    font: 550 .72rem/1.35 var(--sans);
+    letter-spacing: .08em;
     text-decoration: none;
-    letter-spacing: 2px;
     text-transform: uppercase;
-    border: 1px solid #222;
-    padding: 10px 18px;
-    border-radius: 4px;
-    transition: all 0.3s ease;
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
   }
 
-  .back-btn:hover {
-    color: #7ecfcf;
-    border-color: #7ecfcf;
-    background: rgba(126, 207, 207, 0.03);
+  .back-btn:hover { color: var(--text); border-color: #9988ae; background: #252031; }
+
+  .project {
+    --accent: var(--aqua);
+    padding-block: clamp(36px, 6vw, 78px);
+    scroll-margin-top: 18px;
   }
 
-  /* Main layout */
-  .portfolio-container { position: relative; max-width: 1200px; margin: 0 auto; display: flex; }
-  .feed { flex: 1; max-width: 960px; padding: 0 40px; margin: 0 auto; }
-  .project { margin: 60px auto; scroll-margin-top: 80px; }
-  .project h2 { font-size: 1.4rem; font-weight: normal; color: #7ecfcf; margin-bottom: 8px; }
-  .project .meta { font-size: 0.8rem; color: #555; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
-  .project p { line-height: 1.8; color: #bbb; margin-bottom: 24px; font-size: 0.95rem; }
+  .project + .project { border-top: 1px solid var(--line); }
+  #project-titin-i27, #project-trka { --accent: #e3afd1; }
+  #project-2mx4 { --accent: #bcc0fa; }
+  #project-membrane { --accent: #e4bf82; }
 
-  /* Project title colours */
-  #project-titin-i27 h2,
-  #project-trka h2 { color: #d995be; }
-
-  #project-2mx4 h2 {
-    color: #7ecfcf;
-    background: linear-gradient(90deg, #79a5f5, #69d0c7, #e0c36f, #e58fbd, #aa91ec);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .project h2 {
+    max-width: 31ch;
+    margin-bottom: 10px;
+    color: var(--accent);
+    font-size: clamp(1.68rem, 3.15vw, 2.55rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -.023em;
+    text-wrap: balance;
   }
 
-  #project-membrane h2 { color: #e4bf82; }
-
-  /* Uniform visual grid */
-  .filled-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 24px;
+  .project .meta {
+    margin-bottom: clamp(21px, 3vw, 30px);
+    color: var(--muted);
+    font: 550 .71rem/1.65 var(--sans);
+    letter-spacing: .095em;
+    text-transform: uppercase;
   }
 
-  .filled-grid img {
+  .project p {
+    max-width: 76ch;
+    margin-bottom: 15px;
+    color: var(--copy);
+    font-size: clamp(1rem, 1.47vw, 1.085rem);
+    line-height: 1.74;
+  }
+
+  .project strong { color: var(--text); }
+  .project p a { color: var(--accent); text-underline-offset: .2em; }
+  .project p a:hover { color: var(--text); }
+
+  .portfolio-image,
+  .project video {
+    min-width: 0;
+    display: block;
     width: 100%;
-    height: 450px;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid #1a1a1a;
-    cursor: pointer;
-    transition: border-color 0.3s, transform 0.2s;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--canvas);
+    overflow: hidden;
   }
 
-  .filled-grid img:hover { border-color: #7ecfcf; }
+  .portfolio-image {
+    cursor: zoom-in;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
 
-  .images { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-  .images img, .zoomable-img { width: 100%; border-radius: 4px; border: 1px solid #1a1a1a; cursor: pointer; transition: border-color 0.3s, transform 0.2s; }
-  .images img:hover, .zoomable-img:hover { border-color: #7ecfcf; }
+  .portfolio-image img { width: 100%; height: auto; }
+  .portfolio-image:hover {
+    border-color: var(--accent);
+    box-shadow: 0 5px 24px #0004;
+  }
 
-  .full-width { width: 100%; border-radius: 4px; border: 1px solid #1a1a1a; margin-bottom: 24px; display: block; }
-  video { width: 100%; border-radius: 4px; margin-bottom: 24px; border: 1px solid #1a1a1a; display: block; }
+  .project > video,
+  .project > .portfolio-image,
+  .project > .filled-grid,
+  .project > .images,
+  .project > .video-grid {
+    margin-block: clamp(20px, 3vw, 32px);
+  }
 
-  /* Titin start / video / end layout */
+  .project > :last-child { margin-bottom: 0; }
+
+  .filled-grid, .images, .video-grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  #project-jacs .filled-grid {
+    aspect-ratio: 1.8;
+    grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, .49fr));
+    grid-template-rows: minmax(0, 1.23fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  #project-jacs .filled-grid .portfolio-image {
+    min-height: 0;
+    height: 100%;
+  }
+
+  #project-jacs .filled-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #project-jacs .filled-grid > :first-child { grid-row: 1 / span 2; }
+  #project-jacs .filled-grid > :first-child img { object-fit: contain; }
+  #project-jacs .filled-grid > :nth-child(2) {
+    grid-column: 2 / span 2;
+    background: #3a3a3a;
+  }
+  #project-jacs .filled-grid > :nth-child(2) img { object-fit: contain; }
+
+  #project-atp-synthase .filled-grid { grid-template-columns: minmax(0, 2.64fr) minmax(0, 1fr); }
+
+  .finding,
+  .titin-note {
+    margin-top: clamp(20px, 3vw, 32px);
+    padding: 16px clamp(15px, 2.3vw, 23px);
+    border: 1px solid var(--line);
+    border-inline-start: 2px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--surface);
+  }
+
+  .finding p { margin: 0; max-width: 81ch; }
+  .titin-note { color: var(--copy); font-size: 1rem; line-height: 1.72; }
+
   .titin-showcase {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.74fr) minmax(0, 1fr);
     grid-template-areas: "start video end";
+    gap: var(--gap);
     align-items: center;
-    gap: 14px;
-    margin: 20px 0 28px;
+    margin-block: 26px 30px;
   }
 
   .titin-panel {
     min-width: 0;
-    overflow: hidden;
-    border: 1px solid #252126;
-    border-radius: 4px;
-    background: #050607;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
   }
 
   .titin-start { grid-area: start; }
   .titin-video-panel { grid-area: video; }
   .titin-end { grid-area: end; }
 
-  .titin-panel img,
+  .titin-panel .portfolio-image,
   .titin-panel video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    margin: 0;
     border: 0;
-    border-radius: 0;
-    background: #050607;
-    object-fit: contain;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: #060708;
   }
 
-  .titin-panel img { transform: scale(1.15); cursor: pointer; }
-
   .titin-panel figcaption {
-    position: relative;
-    padding: 10px 8px;
-    background: #09090b;
-    color: #aaa;
-    font: 0.68rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    letter-spacing: 0.7px;
+    padding: 10px;
+    color: var(--muted);
+    font: 550 .7rem/1.5 var(--sans);
+    letter-spacing: .045em;
     text-align: center;
     text-transform: uppercase;
   }
 
-  .titin-start figcaption,
-  .titin-end figcaption { color: #d995be; }
+  .titin-start figcaption, .titin-end figcaption { color: var(--accent); }
 
-  .titin-story { max-width: 820px; margin: 0 auto; }
-  .titin-story p { margin-bottom: 16px; }
+  #project-adk {
+    --accent: var(--lavender);
+    --line: #3d3249;
+    --surface: #1c1723;
+    position: relative;
+    isolation: isolate;
+  }
 
-  .titin-note {
-    background: rgba(0, 0, 0, 0.2);
-    border-left: 3px solid #d995be;
-    padding: 14px 18px;
-    border-radius: 0 4px 4px 0;
-    color: #aaa;
-    font-size: 0.88rem;
-    line-height: 1.7;
+  #project-adk::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 -10px auto;
+    height: 540px;
+    background: radial-gradient(ellipse at 48% 0, #38274a70, transparent 72%);
+    content: "";
+    pointer-events: none;
+  }
+
+  #project-adk h2 { font-size: clamp(1.82rem, 3.8vw, 3.15rem); }
+  #project-adk .meta { color: #b5a6c0; }
+
+  #project-adk h3 {
+    margin-block: clamp(36px, 5vw, 54px) 12px;
+    font-size: clamp(1.28rem, 2.3vw, 1.65rem);
+    font-weight: 400;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .adk-hero { margin-top: clamp(22px, 3.2vw, 34px); }
+  #adk-video { box-shadow: 0 18px 42px -24px #000e; }
+
+  #project-adk figcaption {
+    max-width: 99ch;
+    margin-block: 12px 0;
+    color: var(--muted);
+    font: 400 .88rem/1.63 var(--sans);
+  }
+
+  .adk-chapters, .adk-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-family: var(--sans);
+  }
+
+  .adk-chapters[hidden] { display: none; }
+
+  .adk-chapters {
+    gap: var(--gap);
     margin-top: 18px;
   }
 
-  .titin-note strong { color: #ddd; }
-
-  .finding { background: #111; border-left: 3px solid #7ecfcf; padding: 16px 20px; border-radius: 0 4px 4px 0; margin-bottom: 24px; }
-  .finding p { color: #ccc; margin: 0; font-size: 0.9rem; font-style: italic; }
-  footer { border-top: 1px solid #222; padding: 40px; text-align: center; color: #444; font-size: 0.8rem; }
-
-  /* Lightbox Styles */
-  .lightbox-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(5, 5, 5, 0.95); display: flex; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 1000;
-  }
-
-  .lightbox-overlay.active { opacity: 1; pointer-events: auto; }
-  .lightbox-container { position: relative; max-width: 90%; max-height: 90%; overflow: hidden; border-radius: 4px; }
-  .lightbox-img { max-width: 100%; max-height: 85vh; object-fit: contain; transition: transform 0.2s ease; cursor: zoom-in; display: block; }
-  .lightbox-img.zoomed { transform: scale(2); cursor: zoom-out; }
-  .lightbox-close { position: absolute; top: 20px; right: 20px; color: #888; font-size: 1.5rem; cursor: pointer; font-family: sans-serif; transition: color 0.2s; }
-  .lightbox-close:hover { color: #fff; }
-
-  /* Responsive Design Rules */
-  @media (max-width: 1024px) {
-    .feed { max-width: 100%; }
-  }
-
-  @media (max-width: 768px) {
-    .header-content { flex-direction: column; gap: 20px; }
-    .back-btn { align-self: flex-start; }
-    .filled-grid { grid-template-columns: 1fr; }
-    .filled-grid img { height: 350px; }
-
-    .titin-showcase {
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas:
-        "video video"
-        "start end";
-      gap: 10px;
-    }
-  }
-  /* Adenosine kinase project */
-  #project-adk {
-    --adk-accent: #80e0bb;
-    --adk-lilac: #d9bced;
-    --adk-surface: #151217;
-    --adk-border: #332a37;
-    --adk-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-  #project-adk > h2 { color: var(--adk-accent); }
-  #project-adk > .meta { color: #a493a6; line-height: 1.65; }
-  #project-adk > h3 {
-    margin: 34px 0 12px;
-    color: #e8deea;
-    font-size: 1.16rem;
-    font-weight: normal;
-  }
-  #project-adk .adk-hero,
-  #project-adk .adk-figure { margin: 20px 0 26px; }
-  #project-adk .adk-player {
-    border: 1px solid var(--adk-border);
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--adk-surface);
-  }
-  #project-adk video {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    background: var(--adk-surface);
-  }
-  #project-adk .adk-transport {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 4px 8px;
-    border-top: 1px solid var(--adk-border);
-  }
-  #project-adk .adk-transport[hidden],
-  #project-adk .adk-transport button[hidden] { display: none; }
-  #project-adk .adk-transport button {
-    min-height: 36px;
-    padding-inline: 4px;
-    border: 0;
-    color: #e8deea;
-    background: transparent;
-    cursor: pointer;
-    font: 600 .76rem/1.2 var(--adk-sans);
-  }
-  #project-adk .adk-transport button:hover { color: var(--adk-accent); }
-  #project-adk .adk-transport input {
-    min-width: 0;
-    flex: 1;
-    accent-color: var(--adk-accent);
-  }
-  #project-adk .adk-runtime {
-    color: #b9adbc;
-    font: .73rem/1.2 var(--adk-sans);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  #project-adk .adk-player:fullscreen {
+  .adk-chapters button {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    border: 0;
-    border-radius: 0;
-  }
-  #project-adk .adk-player:fullscreen video {
-    flex: 0 1 auto;
-    min-height: 0;
-    max-height: calc(100vh - 48px);
-    object-fit: contain;
-  }
-  #project-adk figcaption {
-    margin-top: 10px;
-    color: #b9adbc;
-    font: .82rem/1.6 var(--adk-sans);
-  }
-  #project-adk figcaption strong { color: #e4d8e8; }
-  #project-adk .adk-chapters,
-  #project-adk .adk-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  #project-adk .adk-chapters[hidden] { display: none; }
-  #project-adk .adk-chapters { gap: 8px; margin-top: 13px; }
-  #project-adk .adk-chapters button {
-    min-height: 44px;
-    padding: 8px 12px;
-    border: 1px solid var(--adk-border);
-    border-radius: 4px;
-    text-align: left;
-    color: #e8deea;
-    background: var(--adk-surface);
-    font: .78rem/1.4 var(--adk-sans);
+    justify-content: space-between;
+    gap: 5px;
+    padding: 10px clamp(8px, 1.55vw, 15px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    background: var(--surface);
+    font: inherit;
+    font-size: clamp(.73rem, 1.42vw, .86rem);
+    line-height: 1.25;
+    text-align: start;
     cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
   }
-  #project-adk .adk-chapters button:hover { border-color: var(--adk-accent); }
-  #project-adk .adk-chapters button span {
-    display: block;
-    color: var(--adk-accent);
-    font-variant-numeric: tabular-nums;
+
+  .adk-chapters button:hover { background: #282031; border-color: #b592db; }
+  .adk-chapters span { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  .adk-metrics {
+    margin-top: clamp(21px, 4vw, 38px);
+    padding-block: clamp(12px, 2.1vw, 18px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, #21192b, #19151f);
   }
-  #project-adk .adk-metrics {
-    margin: 24px 0 28px;
-    padding: 13px 0;
-    border-block: 1px solid var(--adk-border);
-    font-family: var(--adk-sans);
-  }
-  #project-adk .adk-metrics > div {
+
+  .adk-metrics > div {
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    gap: 4px;
-    padding: 0 14px;
+    gap: 5px;
+    padding-inline: clamp(9px, 2.15vw, 23px);
   }
-  #project-adk .adk-metrics > div:first-child { padding-left: 0; }
-  #project-adk .adk-metrics > div + div { border-left: 1px solid var(--adk-border); }
-  #project-adk .adk-metrics dd {
-    color: var(--adk-accent);
-    font-size: clamp(1.15rem, 3vw, 1.82rem);
-    line-height: 1.24;
-    font-weight: 650;
+
+  .adk-metrics > div + div { border-inline-start: 1px solid var(--line); }
+  .adk-metrics dt { color: var(--muted); font-size: clamp(.68rem, 1.32vw, .84rem); line-height: 1.4; }
+  .adk-metrics dd {
+    color: var(--accent);
+    font: 630 clamp(1.18rem, 3.2vw, 2.25rem)/1.12 var(--sans);
     font-variant-numeric: tabular-nums;
+    letter-spacing: -.035em;
   }
-  #project-adk .adk-metrics dt { color: #b9adbc; font-size: .76rem; line-height: 1.4; }
-  #project-adk .adk-chart { display: block; border-radius: 4px; }
-  #project-adk .adk-chart img {
-    display: block;
+
+  .adk-figure { margin-block: clamp(20px, 3vw, 29px); }
+  .adk-chart img { object-fit: contain; }
+  .adk-finding { background: linear-gradient(120deg, #231b2d, var(--surface)); }
+
+  .adk-details {
+    margin-top: 24px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--copy);
+    font: 400 .88rem/1.65 var(--sans);
+  }
+
+  .adk-details summary {
+    padding: 12px 16px;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .adk-details summary:hover { color: var(--text); }
+  .adk-details ul { margin: 0; padding: 0 18px 15px 35px; }
+  .adk-details li + li { margin-top: 6px; }
+
+  .adk-sources {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .adk-sources p {
+    max-width: 104ch;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font: 400 .81rem/1.65 var(--sans);
+  }
+
+  footer {
+    padding: 27px var(--gutter) 33px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: 400 .76rem/1.6 var(--sans);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  html:has(.lightbox-overlay[open]) { overflow: hidden; }
+
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
     width: 100%;
-    height: auto;
-    border-radius: 4px;
-    border: 1px solid var(--adk-border);
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(12px, 3vw, 40px);
+    border: 0;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .lightbox-overlay[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox-overlay::backdrop { background: #09070ded; }
+  .lightbox-close {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #5b4f65;
+    background: #17121e;
+    color: var(--text);
+    font: 400 1.45rem/1 var(--sans);
+    cursor: pointer;
+  }
+
+  .lightbox-close:hover { border-color: var(--lavender); }
+
+  .lightbox-zoom {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #5b4f65;
+    border-radius: 8px;
+    background: var(--canvas);
     cursor: zoom-in;
   }
-  #project-adk .adk-chart:hover img { border-color: var(--adk-accent); }
-  #project-adk :is(a, button, input, summary, video):focus-visible {
-    outline: 2px solid var(--adk-accent);
-    outline-offset: 4px;
-  }
-  #project-adk .adk-finding { background: #161318; border-left-color: var(--adk-lilac); }
-  #project-adk .adk-finding p { font-style: normal; }
-  #project-adk .adk-details { padding: 12px 0; border-block: 1px solid var(--adk-border); }
-  #project-adk .adk-details summary { width: fit-content; color: var(--adk-lilac); cursor: pointer; }
-  #project-adk .adk-details ul {
-    padding-left: 22px;
-    margin-top: 12px;
-    color: #bbb;
-    font-size: .9rem;
-    line-height: 1.65;
-  }
-  #project-adk .adk-details li + li { margin-top: 8px; }
-  #project-adk .adk-sources { margin-top: 19px; }
-  #project-adk .adk-sources p { color: #a79da9; font: .77rem/1.6 var(--adk-sans); margin-bottom: 8px; }
-  #project-adk .adk-sources a { color: var(--adk-accent); text-underline-offset: .18em; }
-  @media (max-width: 600px) {
-    #project-adk .adk-chapters button { padding: 8px; font-size: .74rem; }
-    #project-adk .adk-metrics > div { padding-inline: 9px; }
-    #project-adk .adk-metrics dt { font-size: .68rem; }
+
+  .lightbox-img {
+    width: auto;
+    height: auto;
+    max-height: 87dvh;
+    object-fit: contain;
+    transition: transform 180ms ease;
   }
 
+  .lightbox-zoom[aria-pressed="true"] { cursor: zoom-out; }
+  .lightbox-zoom[aria-pressed="true"] img { transform: scale(2); }
 
+  @media (max-width: 640px) {
+    #project-jacs .filled-grid {
+      aspect-ratio: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
+    }
+    #project-jacs .filled-grid > :first-child,
+    #project-jacs .filled-grid > :nth-child(2) {
+      grid-column: span 2;
+      grid-row: auto;
+    }
+    #project-jacs .filled-grid > :first-child { aspect-ratio: 4428 / 4878; }
+    #project-jacs .filled-grid > :nth-child(2) { aspect-ratio: 4 / 3; }
+    #project-jacs .filled-grid > :nth-child(n+3) { aspect-ratio: 4 / 3; }
+    #project-atp-synthase .filled-grid, .video-grid { grid-template-columns: minmax(0, 1fr); }
+    .titin-showcase {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "video video" "start end";
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -401,7 +504,7 @@
   </div>
 </header>
 
-<div class="portfolio-container">
+<main class="portfolio-container">
   <div class="feed">
 
     <!-- JACS COVER PROJECT -->
@@ -416,10 +519,18 @@
       <p>I built separate scene layers for the machine, protein, and hologram so they could be adjusted independently. The machine and background were rendered in Eevee, while the protein was rendered in Cycles for more detailed lighting and reflections. I also incorporated a scientific graph supplied by the research team and revised the artwork based on their feedback before preparing the final high-resolution version.</p>
 
       <div class="filled-grid">
-        <img src="JACS_Final_600DPI.png" alt="Final JACS cover artwork" onclick="openLightbox(this.src)">
-        <img src="Machine_Modeled.png" alt="3D modeled mass spectrometry machine" onclick="openLightbox(this.src)">
-        <img src="Progress_1.png" alt="Progress of JACS visualization" onclick="openLightbox(this.src)">
-        <img src="Progress_2.png" alt="Progress of JACS visualization" onclick="openLightbox(this.src)">
+        <a class="portfolio-image" href="JACS_Final_600DPI.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="JACS_Final_600DPI.png" alt="Final JACS cover artwork" width="4428" height="4878" loading="eager" fetchpriority="high" decoding="async">
+        </a>
+        <a class="portfolio-image" href="Machine_Modeled.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="Machine_Modeled.png" alt="3D modeled mass spectrometry machine" width="894" height="827" loading="lazy" decoding="async">
+        </a>
+        <a class="portfolio-image" href="Progress_1.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="Progress_1.png" alt="Progress of JACS visualization" width="1123" height="808" loading="lazy" decoding="async">
+        </a>
+        <a class="portfolio-image" href="Progress_2.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="Progress_2.png" alt="Progress of JACS visualization" width="957" height="957" loading="lazy" decoding="async">
+        </a>
       </div>
 
       <div class="finding">
@@ -436,23 +547,17 @@
 
       <figure class="adk-hero">
         <div id="adk-player" class="adk-player">
-          <video id="adk-video" controls muted playsinline preload="metadata" width="1920" height="1080"
+          <video id="adk-video" autoplay loop muted playsinline controls preload="metadata" width="1920" height="1080"
             aria-label="Phospho-Tyr77 and Lys111 contact dynamics" aria-describedby="adk-video-caption">
             <source src="ADK_Final_Pocket_0001-0300.mp4" type="video/mp4">
             <a href="ADK_Final_Pocket_0001-0300.mp4">Open the ADK trajectory animation (MP4)</a>
           </video>
-          <div id="adk-transport" class="adk-transport" role="group" aria-label="Animation playback" hidden>
-            <button id="adk-play" type="button" aria-controls="adk-video">Play</button>
-            <input id="adk-seek" type="range" min="0" max="299" value="0" aria-label="Animation progress">
-            <span id="adk-runtime" class="adk-runtime" aria-hidden="true">0:00 / 0:10</span>
-            <button id="adk-fullscreen" type="button" aria-controls="adk-player" hidden>Full screen</button>
-          </div>
         </div>
         <figcaption id="adk-video-caption">The 10-second animation shows <strong>5.380–5.679 ns</strong> of the phosphorylated trajectory, measured from the release of backbone restraints. Seafoam marks the phosphate, lilac marks Lys111, and the dotted line follows the nearest phosphate oxygen to Lys111’s terminal nitrogen (NZ).</figcaption>
         <div id="adk-video-chapters" class="adk-chapters" role="group" aria-label="Jump to a point in the simulation clip" hidden>
-          <button type="button" data-adk-frame="1"><strong>Start of clip</strong><span>5.380 ns</span></button>
-          <button type="button" data-adk-frame="113"><strong>Widest gap</strong><span>5.492 ns</span></button>
-          <button type="button" data-adk-frame="259"><strong>Contact returns</strong><span>5.638 ns</span></button>
+          <button type="button" aria-controls="adk-video" data-adk-frame="1"><strong>Start of clip</strong><span>5.380 ns</span></button>
+          <button type="button" aria-controls="adk-video" data-adk-frame="113"><strong>Widest gap</strong><span>5.492 ns</span></button>
+          <button type="button" aria-controls="adk-video" data-adk-frame="259"><strong>Contact returns</strong><span>5.638 ns</span></button>
         </div>
       </figure>
 
@@ -466,7 +571,7 @@
       <p>I compared unmodified and phosphorylated predictions using matched seeds and disabled structural templates. I used CDK2 Thr160 and 4E-BP2 Thr37/Thr46 as reference controls. CDK2 recovered the expected activation-loop change across two seeds. The 4E-BP2 results varied more with the random seed, especially for the unmodified protein. For each candidate, I therefore compared changes between the two states with the variation among predictions of the same state.</p>
 
       <figure class="adk-figure">
-        <a class="adk-chart" href="adk_screen_portfolio.png" data-adk-lightbox aria-label="Enlarge the AlphaFold screening figure">
+        <a class="portfolio-image adk-chart" href="adk_screen_portfolio.png" data-portfolio-lightbox aria-haspopup="dialog" aria-label="Enlarge the AlphaFold screening figure">
           <img src="adk_screen_portfolio.png" width="2100" height="980" loading="lazy"
             alt="AlphaFold 3 backbone RMSD for ADK Tyr77, RGS16 Tyr168, STK16 Tyr198, DDIT4 Ser121, and CSK Ser364, with a second panel for ADK’s follow-up seed.">
         </a>
@@ -482,7 +587,7 @@
       <p>I analyzed 10,001 saved frames per trajectory with MDTraj and NumPy. The nearest phosphate oxygen was within 3.5 Å of Lys111 NZ in <strong>9,535 frames (95.3%)</strong>, with a median distance of <strong>2.65 Å</strong>. In the unmodified trajectory, the Tyr77 hydroxyl oxygen had a median distance of <strong>9.44 Å</strong>. Using the same Tyr77 ring carbon in both states gave medians of 4.78 Å in the phosphorylated run and 9.75 Å in the unmodified run.</p>
 
       <figure class="adk-figure">
-        <a class="adk-chart" href="adk_10ns_portfolio.png" data-adk-lightbox aria-label="Enlarge the 10 ns simulation figure">
+        <a class="portfolio-image adk-chart" href="adk_10ns_portfolio.png" data-portfolio-lightbox aria-haspopup="dialog" aria-label="Enlarge the 10 ns simulation figure">
           <img src="adk_10ns_portfolio.png" width="2047" height="1575" loading="lazy"
             alt="The full 10 ns distance traces, a zoom into the animation window showing a 7.14 Å peak at 5.492 ns, and overlapping local backbone RMSD traces.">
         </a>
@@ -521,12 +626,14 @@
 
       <div class="titin-showcase">
         <figure class="titin-panel titin-start">
-          <img src="Titin_I27_Start.png" alt="Compact starting structure of the titin I27 domain" onclick="openLightbox(this.src)">
+          <a class="portfolio-image" href="Titin_I27_Start.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="Titin_I27_Start.png" alt="Compact starting structure of the titin I27 domain" width="1080" height="1440" loading="lazy" decoding="async">
+          </a>
           <figcaption>Start · compact I27 domain</figcaption>
         </figure>
 
         <figure class="titin-panel titin-video-panel">
-          <video autoplay loop muted playsinline preload="auto">
+          <video autoplay loop muted playsinline controls preload="none" width="1080" height="1440">
             <source src="Titin_I27_SMD_9ns.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
@@ -534,7 +641,9 @@
         </figure>
 
         <figure class="titin-panel titin-end">
-          <img src="Titin_I27_End.png" alt="Titin I27 at the end of the steered trajectory" onclick="openLightbox(this.src)">
+          <a class="portfolio-image" href="Titin_I27_End.png" data-portfolio-lightbox aria-haspopup="dialog">
+            <img src="Titin_I27_End.png" alt="Titin I27 at the end of the steered trajectory" width="1080" height="1440" loading="lazy" decoding="async">
+          </a>
           <figcaption>End · after applied pulling</figcaption>
         </figure>
       </div>
@@ -563,13 +672,15 @@
 
       <p>For the final look, I used subsurface scattering and procedural roughness variation to move away from a basic plastic material and create a more detailed, photorealistic appearance. The visual style is intentionally artistic, while the underlying structural models come from the deposited PDB entry.</p>
 
-      <video autoplay loop muted playsinline controls>
-        <source src="2MX4_360.mp4" type="video/mp4">
-      </video>
-
-      <video autoplay loop muted playsinline controls>
-        <source src="2MX4_Left-Right_Pan.mp4" type="video/mp4">
-      </video>
+      <div class="video-grid">
+  <video autoplay loop muted playsinline controls preload="none" width="1700" height="1250">
+          <source src="2MX4_360.mp4" type="video/mp4">
+        </video>
+  
+        <video autoplay loop muted playsinline controls preload="none" width="1360" height="1000">
+          <source src="2MX4_Left-Right_Pan.mp4" type="video/mp4">
+        </video>
+      </div>
 
       <div class="finding">
         <p>Project Note: The animation is a visual representation of the differences between the deposited conformers, rather than a claim that the protein follows that exact sequence as a real-time trajectory.</p>
@@ -581,7 +692,7 @@
       <h2>Animating Different States of F1Fo-ATP Synthase</h2>
       <div class="meta">PDB: 5ARE, 5ARI, 5FIL · Molecular Nodes · Blender Geometry Nodes · Cycles</div>
 
-      <video autoplay loop muted playsinline controls>
+      <video autoplay loop muted playsinline controls preload="none" width="1600" height="1600">
         <source src="atp_synthase_rotation.mp4" type="video/mp4">
       </video>
 
@@ -592,15 +703,21 @@
       <p>One of the main technical challenges was making the animation loop smoothly. I synchronized the structural animation, membrane movement, and volumetric effects so the final frame connects back to the first without an obvious jump.</p>
 
       <div class="filled-grid">
-        <img src="pan_shot.png" alt="ATP synthase in a mitochondrial membrane" onclick="openLightbox(this.src)">
-        <img src="far_shot.png" alt="Wide ATP synthase composition" onclick="openLightbox(this.src)">
+        <a class="portfolio-image" href="pan_shot.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="pan_shot.png" alt="ATP synthase in a mitochondrial membrane" width="2592" height="1458" loading="lazy" decoding="async">
+        </a>
+        <a class="portfolio-image" href="far_shot.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="far_shot.png" alt="Wide ATP synthase composition" width="1458" height="2160" loading="lazy" decoding="async">
+        </a>
       </div>
 
       <div class="finding">
         <p>Blender Note: I used procedural systems for the membrane and environment so that I could control the animation without manually placing and animating every molecule.</p>
       </div>
 
-      <img class="full-width zoomable-img" src="nodes.png" alt="Geometry Nodes setup for ATP synthase membrane" onclick="openLightbox(this.src)">
+      <a class="portfolio-image" href="nodes.png" data-portfolio-lightbox aria-haspopup="dialog">
+        <img src="nodes.png" alt="Geometry Nodes setup for ATP synthase membrane" width="1312" height="1114" loading="lazy" decoding="async">
+      </a>
     </div>
 
     <!-- TRKA -->
@@ -612,7 +729,7 @@
 
       <p>I used a Geometry Nodes setup to instance the lipids instead of building each one separately. I also adjusted the material and lighting to give the membrane a translucent appearance while keeping the moving protein easy to see.</p>
 
-      <video autoplay loop muted playsinline controls>
+      <video autoplay loop muted playsinline controls preload="none" width="1600" height="1000">
         <source src="TrkA_Dynamics.mp4" type="video/mp4">
       </video>
 
@@ -630,11 +747,13 @@
 
       <p>I then created the membrane procedurally using Blender Geometry Nodes. The system scatters lipid molecules across a curved surface and gives them controlled movement, creating a dynamic look without using a full physics simulation. The protein remains anchored while the surrounding lipid tails move.</p>
 
-      <video autoplay loop muted playsinline controls>
+      <video autoplay loop muted playsinline controls preload="none" width="2560" height="1440">
         <source src="Membrane_Video.mp4" type="video/mp4">
       </video>
 
-      <img class="full-width zoomable-img" src="Membrane_Far.png" alt="Secretin receptor in a lipid bilayer" onclick="openLightbox(this.src)">
+      <a class="portfolio-image" href="Membrane_Far.png" data-portfolio-lightbox aria-haspopup="dialog">
+        <img src="Membrane_Far.png" alt="Secretin receptor in a lipid bilayer" width="3840" height="2160" loading="lazy" decoding="async">
+      </a>
 
       <div class="finding">
         <p>Blender Note: Geometry Nodes let me create the membrane procedurally, making it easier to control the density and movement of the lipids without making the Blender scene unnecessarily heavy.</p>
@@ -650,11 +769,13 @@
 
       <p>I used a custom material to control how light passes through the structure, then built a dark studio environment with rim lighting to highlight the outer shapes of the alpha-helices and beta-sheets. The animation was rendered in Cycles for more realistic reflections and light behavior.</p>
 
-      <video autoplay loop muted playsinline controls>
+      <video autoplay loop muted playsinline controls preload="none" width="1920" height="1080">
         <source src="Lactoferrin_Animation.mp4" type="video/mp4">
       </video>
 
-      <img class="full-width zoomable-img" src="Lactoferrin_Cinematic_Zoom.png" alt="Close-up cinematic render of lactoferrin" onclick="openLightbox(this.src)">
+      <a class="portfolio-image" href="Lactoferrin_Cinematic_Zoom.png" data-portfolio-lightbox aria-haspopup="dialog">
+        <img src="Lactoferrin_Cinematic_Zoom.png" alt="Close-up cinematic render of lactoferrin" width="6000" height="3375" loading="lazy" decoding="async">
+      </a>
 
       <div class="finding">
         <p>Blender Note: This project was mainly an experiment in molecular rendering and lighting. I wanted to see how far I could push a molecular structure toward a cinematic visual style.</p>
@@ -670,16 +791,22 @@
 
       <p>I also used ChimeraX measurement tools to examine a hydrogen bond between imatinib and the Thr315 residue. Thr315 is an important position associated with imatinib resistance, which made the structure especially interesting to investigate.</p>
 
-      <video autoplay loop muted playsinline controls>
+      <video autoplay loop muted playsinline controls preload="none" width="1338" height="810">
         <source src="ABL1_imatinib_360.mp4" type="video/mp4">
       </video>
 
       <div class="images">
-        <img src="ABL1_imatinib_wide.png" alt="Wide view of ABL1 bound to imatinib" onclick="openLightbox(this.src)">
-        <img src="ABL1_imatinib_closeup.png" alt="Close-up of imatinib binding pocket" onclick="openLightbox(this.src)">
+        <a class="portfolio-image" href="ABL1_imatinib_wide.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="ABL1_imatinib_wide.png" alt="Wide view of ABL1 bound to imatinib" width="1339" height="811" loading="lazy" decoding="async">
+        </a>
+        <a class="portfolio-image" href="ABL1_imatinib_closeup.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="ABL1_imatinib_closeup.png" alt="Close-up of imatinib binding pocket" width="1339" height="811" loading="lazy" decoding="async">
+        </a>
       </div>
 
-      <img class="full-width zoomable-img" src="ABL1_Thr315_distance.png" alt="Thr315 interaction with imatinib" onclick="openLightbox(this.src)">
+      <a class="portfolio-image" href="ABL1_Thr315_distance.png" data-portfolio-lightbox aria-haspopup="dialog">
+        <img src="ABL1_Thr315_distance.png" alt="Thr315 interaction with imatinib" width="1339" height="811" loading="lazy" decoding="async">
+      </a>
 
       <div class="finding">
         <p>ChimeraX Note: I used the structure and measurement tools in ChimeraX to examine the drug-binding pocket and highlight the location of Thr315.</p>
@@ -695,13 +822,17 @@
 
       <p>Most of the main protein structure had very high confidence, while the flexible N-terminal region had lower confidence. This gave me a simple example of how a prediction can be strong in one part of a protein while being less certain in another.</p>
 
-      <video autoplay loop muted playsinline controls>
+      <video autoplay loop muted playsinline controls preload="none" width="1338" height="810">
         <source src="hemoglobin_beta_360_rotation.mp4" type="video/mp4">
       </video>
 
       <div class="images">
-        <img src="full_structure_plddt.png" alt="Hemoglobin beta with AlphaFold confidence mapping" onclick="openLightbox(this.src)">
-        <img src="nterminus_low_confidence.png" alt="Low-confidence N-terminal region of hemoglobin beta" onclick="openLightbox(this.src)">
+        <a class="portfolio-image" href="full_structure_plddt.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="full_structure_plddt.png" alt="Hemoglobin beta with AlphaFold confidence mapping" width="1339" height="811" loading="lazy" decoding="async">
+        </a>
+        <a class="portfolio-image" href="nterminus_low_confidence.png" data-portfolio-lightbox aria-haspopup="dialog">
+          <img src="nterminus_low_confidence.png" alt="Low-confidence N-terminal region of hemoglobin beta" width="1339" height="811" loading="lazy" decoding="async">
+        </a>
       </div>
 
       <div class="finding">
@@ -710,139 +841,114 @@
     </div>
 
   </div>
-</div>
+</main>
 
 <footer>
   Leon Trajkovski · leontrajkovski9@gmail.com · Built with UCSF ChimeraX & Blender
 </footer>
 
-<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
-  <span class="lightbox-close">&times;</span>
-  <div class="lightbox-container">
-    <img class="lightbox-img" id="lightbox-target" src="" alt="Enlarged view" onclick="toggleZoom(event)">
-  </div>
-</div>
-
-<script>
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-target');
-
-  function openLightbox(src) {
-    lightboxImg.src = src;
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox(e) {
-    if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
-      lightbox.classList.remove('active');
-      lightboxImg.classList.remove('zoomed');
-      document.body.style.overflow = '';
-    }
-  }
-
-  function toggleZoom(e) {
-    e.stopPropagation();
-    lightboxImg.classList.toggle('zoomed');
-
-    if (lightboxImg.classList.contains('zoomed')) {
-      lightbox.onmousemove = (moveEvent) => {
-        const x = (moveEvent.clientX / window.innerWidth) * 100;
-        const y = (moveEvent.clientY / window.innerHeight) * 100;
-        lightboxImg.style.transformOrigin = `${x}% ${y}%`;
-      };
-    } else {
-      lightbox.onmousemove = null;
-    }
-  }
-</script>
+<dialog class="lightbox-overlay" id="lightbox" aria-label="Enlarged image">
+  <button class="lightbox-close" type="button" aria-label="Close image" autofocus>&times;</button>
+  <button class="lightbox-zoom" type="button" aria-label="Zoom image" aria-pressed="false">
+    <img class="lightbox-img" id="lightbox-target" alt="Enlarged view">
+  </button>
+</dialog>
 
 <script>
   (() => {
-    const project = document.getElementById("project-adk");
-    const video = project.querySelector("#adk-video");
-    const player = project.querySelector("#adk-player");
-    const transport = project.querySelector("#adk-transport");
-    const play = project.querySelector("#adk-play");
-    const seek = project.querySelector("#adk-seek");
-    const runtime = project.querySelector("#adk-runtime");
-    const fullscreen = project.querySelector("#adk-fullscreen");
-    const chapters = project.querySelector("#adk-video-chapters");
-    const fps = 30;
-
-    const updateProgress = () => {
-      const frame = Math.min(299, Math.floor(video.currentTime * fps));
-      seek.value = frame;
-      seek.setAttribute("aria-valuetext", (5.380 + frame / 1000).toFixed(3) + " nanoseconds of simulation");
-      const seconds = Math.floor(video.currentTime);
-      runtime.textContent = "0:" + String(seconds).padStart(2, "0") + " / 0:10";
-    };
-    const seekFrame = (frame) => {
-      // Seek inside the target frame to account for MP4 timestamp rounding.
-      video.currentTime = (frame + 0.5) / fps;
-    };
-    const showControls = () => {
-      transport.hidden = false;
-      chapters.hidden = false;
-      video.controls = false;
-      fullscreen.hidden = !(document.fullscreenEnabled && player.requestFullscreen);
-      updateProgress();
-    };
-    if (video.readyState >= 1) showControls();
-    else video.addEventListener("loadedmetadata", showControls, { once: true });
-    play.addEventListener("click", () => {
-      if (!video.paused) {
-        video.pause();
-        return;
-      }
-      video.play().catch(() => { video.controls = true; });
-    });
-    video.addEventListener("play", () => { play.textContent = "Pause"; });
-    video.addEventListener("pause", () => { play.textContent = "Play"; });
-    video.addEventListener("timeupdate", updateProgress);
-    video.addEventListener("seeked", updateProgress);
-    seek.addEventListener("input", () => seekFrame(seek.valueAsNumber));
-    fullscreen.addEventListener("click", async () => {
-      try {
-        if (document.fullscreenElement === player) await document.exitFullscreen();
-        else await player.requestFullscreen();
-      } catch {
-        fullscreen.hidden = true;
-      }
-    });
-    document.addEventListener("fullscreenchange", () => {
-      fullscreen.textContent = document.fullscreenElement === player ? "Exit full screen" : "Full screen";
-    });
+    const video = document.getElementById("adk-video");
+    const chapters = document.getElementById("adk-video-chapters");
+    const showChapters = () => { chapters.hidden = false; };
+    if (video.readyState >= 1) showChapters();
+    else video.addEventListener("loadedmetadata", showChapters, { once: true });
 
     chapters.addEventListener("click", (event) => {
       const chapter = event.target.closest("button[data-adk-frame]");
-      if (chapter) seekFrame(Number(chapter.dataset.adkFrame) - 1);
+      if (!chapter) return;
+      // Seek to the middle of the frame to account for MP4 timestamp rounding.
+      video.currentTime = (Number(chapter.dataset.adkFrame) - 0.5) / 30;
     });
 
-    let figureLink;
-    project.addEventListener("click", (event) => {
-      const link = event.target.closest("[data-adk-lightbox]");
+    const videos = document.querySelectorAll(".project video[autoplay]");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (const clip of videos) {
+        clip.autoplay = false;
+        clip.pause();
+      }
+    } else if ("IntersectionObserver" in window) {
+      const resumeInView = new WeakSet(videos);
+      const visiblePart = 0.12;
+      const observer = new IntersectionObserver((entries) => {
+        for (const { target: clip, intersectionRatio } of entries) {
+          if (intersectionRatio >= visiblePart) {
+            if (resumeInView.delete(clip)) clip.play().catch(() => {});
+          } else if (
+            !clip.paused &&
+            document.pictureInPictureElement !== clip &&
+            !document.fullscreenElement?.contains(clip) &&
+            !clip.webkitDisplayingFullscreen
+          ) {
+            resumeInView.add(clip);
+            clip.pause();
+          }
+        }
+      }, { threshold: visiblePart });
+
+      for (const clip of videos) {
+        clip.autoplay = false;
+        observer.observe(clip);
+      }
+    }
+
+    const dialog = document.getElementById("lightbox");
+    if (typeof dialog.showModal !== "function") return;
+
+    const picture = document.getElementById("lightbox-target");
+    const zoom = dialog.querySelector(".lightbox-zoom");
+    let opener;
+
+    document.querySelector(".feed").addEventListener("click", (event) => {
+      const link = event.target.closest("[data-portfolio-lightbox]");
       if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      figureLink = link;
-      openLightbox(link.href);
+      opener = link;
+      picture.alt = link.querySelector("img").alt;
+      picture.src = link.href;
+      dialog.showModal();
     });
-    const restoreFocus = () => {
-      if (!figureLink) return;
-      figureLink.focus({ preventScroll: true });
-      figureLink = undefined;
-    };
-    lightbox.addEventListener("click", () => {
-      if (!lightbox.classList.contains("active")) restoreFocus();
+
+    function setZoomOrigin(event) {
+      const frame = zoom.getBoundingClientRect();
+      const x = (event.clientX - frame.left) / frame.width * 100;
+      const y = (event.clientY - frame.top) / frame.height * 100;
+      picture.style.transformOrigin = x + "% " + y + "%";
+    }
+
+    zoom.addEventListener("click", (event) => {
+      const enabled = zoom.getAttribute("aria-pressed") === "false";
+      if (enabled && event.detail > 0) setZoomOrigin(event);
+      zoom.setAttribute("aria-pressed", String(enabled));
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !figureLink || !lightbox.classList.contains("active")) return;
-      closeLightbox({ target: lightbox });
-      restoreFocus();
+
+    zoom.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "mouse" && zoom.getAttribute("aria-pressed") === "true") {
+        setZoomOrigin(event);
+      }
+    });
+
+    dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      zoom.setAttribute("aria-pressed", "false");
+      picture.style.transformOrigin = "";
+      picture.removeAttribute("src");
+      opener?.focus({ preventScroll: true });
+      opener = undefined;
     });
   })();
 </script>
-
 
 </body>
 </html>
