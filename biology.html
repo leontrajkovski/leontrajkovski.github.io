@@ -221,6 +221,172 @@
       gap: 10px;
     }
   }
+  /* Adenosine kinase project */
+  #project-adk {
+    --adk-accent: #80e0bb;
+    --adk-lilac: #d9bced;
+    --adk-surface: #151217;
+    --adk-border: #332a37;
+    --adk-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  #project-adk > h2 { color: var(--adk-accent); }
+  #project-adk > .meta { color: #a493a6; line-height: 1.65; }
+  #project-adk > h3 {
+    margin: 34px 0 12px;
+    color: #e8deea;
+    font-size: 1.16rem;
+    font-weight: normal;
+  }
+  #project-adk .adk-hero,
+  #project-adk .adk-figure { margin: 20px 0 26px; }
+  #project-adk .adk-player {
+    border: 1px solid var(--adk-border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--adk-surface);
+  }
+  #project-adk video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--adk-surface);
+  }
+  #project-adk .adk-transport {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px;
+    border-top: 1px solid var(--adk-border);
+  }
+  #project-adk .adk-transport[hidden],
+  #project-adk .adk-transport button[hidden] { display: none; }
+  #project-adk .adk-transport button {
+    min-height: 36px;
+    padding-inline: 4px;
+    border: 0;
+    color: #e8deea;
+    background: transparent;
+    cursor: pointer;
+    font: 600 .76rem/1.2 var(--adk-sans);
+  }
+  #project-adk .adk-transport button:hover { color: var(--adk-accent); }
+  #project-adk .adk-transport input {
+    min-width: 0;
+    flex: 1;
+    accent-color: var(--adk-accent);
+  }
+  #project-adk .adk-runtime {
+    color: #b9adbc;
+    font: .73rem/1.2 var(--adk-sans);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  #project-adk .adk-player:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+  }
+  #project-adk .adk-player:fullscreen video {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: calc(100vh - 48px);
+    object-fit: contain;
+  }
+  #project-adk figcaption {
+    margin-top: 10px;
+    color: #b9adbc;
+    font: .82rem/1.6 var(--adk-sans);
+  }
+  #project-adk figcaption strong { color: #e4d8e8; }
+  #project-adk .adk-chapters,
+  #project-adk .adk-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #project-adk .adk-chapters[hidden] { display: none; }
+  #project-adk .adk-chapters { gap: 8px; margin-top: 13px; }
+  #project-adk .adk-chapters button {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--adk-border);
+    border-radius: 4px;
+    text-align: left;
+    color: #e8deea;
+    background: var(--adk-surface);
+    font: .78rem/1.4 var(--adk-sans);
+    cursor: pointer;
+  }
+  #project-adk .adk-chapters button:hover { border-color: var(--adk-accent); }
+  #project-adk .adk-chapters button span {
+    display: block;
+    color: var(--adk-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  #project-adk .adk-metrics {
+    margin: 24px 0 28px;
+    padding: 13px 0;
+    border-block: 1px solid var(--adk-border);
+    font-family: var(--adk-sans);
+  }
+  #project-adk .adk-metrics > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 0 14px;
+  }
+  #project-adk .adk-metrics > div:first-child { padding-left: 0; }
+  #project-adk .adk-metrics > div + div { border-left: 1px solid var(--adk-border); }
+  #project-adk .adk-metrics dd {
+    color: var(--adk-accent);
+    font-size: clamp(1.15rem, 3vw, 1.82rem);
+    line-height: 1.24;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  #project-adk .adk-metrics dt { color: #b9adbc; font-size: .76rem; line-height: 1.4; }
+  #project-adk .adk-chart { display: block; border-radius: 4px; }
+  #project-adk .adk-chart img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--adk-border);
+    cursor: zoom-in;
+  }
+  #project-adk .adk-chart:hover img { border-color: var(--adk-accent); }
+  #project-adk :is(a, button, input, summary, video):focus-visible {
+    outline: 2px solid var(--adk-accent);
+    outline-offset: 4px;
+  }
+  #project-adk .adk-finding { background: #161318; border-left-color: var(--adk-lilac); }
+  #project-adk .adk-finding p { font-style: normal; }
+  #project-adk .adk-details { padding: 12px 0; border-block: 1px solid var(--adk-border); }
+  #project-adk .adk-details summary { width: fit-content; color: var(--adk-lilac); cursor: pointer; }
+  #project-adk .adk-details ul {
+    padding-left: 22px;
+    margin-top: 12px;
+    color: #bbb;
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+  #project-adk .adk-details li + li { margin-top: 8px; }
+  #project-adk .adk-sources { margin-top: 19px; }
+  #project-adk .adk-sources p { color: #a79da9; font: .77rem/1.6 var(--adk-sans); margin-bottom: 8px; }
+  #project-adk .adk-sources a { color: var(--adk-accent); text-underline-offset: .18em; }
+  @media (max-width: 600px) {
+    #project-adk .adk-chapters button { padding: 8px; font-size: .74rem; }
+    #project-adk .adk-metrics > div { padding-inline: 9px; }
+    #project-adk .adk-metrics dt { font-size: .68rem; }
+  }
+
+
 </style>
 </head>
 <body>
@@ -260,6 +426,93 @@
         <p>Project Note: This was my first molecular visualization project created directly with a research lab, including developing the visual concept, responding to scientific feedback, and preparing the final artwork for journal submission.</p>
       </div>
     </div>
+
+    <!-- ADENOSINE KINASE PHOSPHORYLATION PROJECT -->
+    <section class="project" id="project-adk" aria-labelledby="adk-title">
+      <h2 id="adk-title">Phosphate Contact Dynamics in Human Adenosine Kinase</h2>
+      <div class="meta">Independent computational study · AlphaFold 3 · GROMACS with CUDA · Python · Molecular Nodes · Blender Cycles</div>
+
+      <p>Can adding a phosphate to one residue change how it sits next to another? I screened five human phosphorylation sites with AlphaFold 3, then ran molecular dynamics on the most promising candidate. In human adenosine kinase (ADK), I followed a contact between phosphorylated Tyr77 and Lys111 as it separated and re-formed.</p>
+
+      <figure class="adk-hero">
+        <div id="adk-player" class="adk-player">
+          <video id="adk-video" controls muted playsinline preload="metadata" width="1920" height="1080"
+            aria-label="Phospho-Tyr77 and Lys111 contact dynamics" aria-describedby="adk-video-caption">
+            <source src="ADK_Final_Pocket_0001-0300.mp4" type="video/mp4">
+            <a href="ADK_Final_Pocket_0001-0300.mp4">Open the ADK trajectory animation (MP4)</a>
+          </video>
+          <div id="adk-transport" class="adk-transport" role="group" aria-label="Animation playback" hidden>
+            <button id="adk-play" type="button" aria-controls="adk-video">Play</button>
+            <input id="adk-seek" type="range" min="0" max="299" value="0" aria-label="Animation progress">
+            <span id="adk-runtime" class="adk-runtime" aria-hidden="true">0:00 / 0:10</span>
+            <button id="adk-fullscreen" type="button" aria-controls="adk-player" hidden>Full screen</button>
+          </div>
+        </div>
+        <figcaption id="adk-video-caption">The 10-second animation shows <strong>5.380–5.679 ns</strong> of the phosphorylated trajectory, measured from the release of backbone restraints. Seafoam marks the phosphate, lilac marks Lys111, and the dotted line follows the nearest phosphate oxygen to Lys111’s terminal nitrogen (NZ).</figcaption>
+        <div id="adk-video-chapters" class="adk-chapters" role="group" aria-label="Jump to a point in the simulation clip" hidden>
+          <button type="button" data-adk-frame="1"><strong>Start of clip</strong><span>5.380 ns</span></button>
+          <button type="button" data-adk-frame="113"><strong>Widest gap</strong><span>5.492 ns</span></button>
+          <button type="button" data-adk-frame="259"><strong>Contact returns</strong><span>5.638 ns</span></button>
+        </div>
+      </figure>
+
+      <dl class="adk-metrics">
+        <div><dt>AlphaFold jobs including controls</dt><dd>26</dd></div>
+        <div><dt>Simulation per ADK condition</dt><dd>10 ns</dd></div>
+        <div><dt>Phospho frames within 3.5 Å</dt><dd>95.3%</dd></div>
+      </dl>
+
+      <h3>From five sites to one simulation target</h3>
+      <p>I compared unmodified and phosphorylated predictions using matched seeds and disabled structural templates. I used CDK2 Thr160 and 4E-BP2 Thr37/Thr46 as reference controls. CDK2 recovered the expected activation-loop change across two seeds. The 4E-BP2 results varied more with the random seed, especially for the unmodified protein. For each candidate, I therefore compared changes between the two states with the variation among predictions of the same state.</p>
+
+      <figure class="adk-figure">
+        <a class="adk-chart" href="adk_screen_portfolio.png" data-adk-lightbox aria-label="Enlarge the AlphaFold screening figure">
+          <img src="adk_screen_portfolio.png" width="2100" height="980" loading="lazy"
+            alt="AlphaFold 3 backbone RMSD for ADK Tyr77, RGS16 Tyr168, STK16 Tyr198, DDIT4 Ser121, and CSK Ser364, with a second panel for ADK’s follow-up seed.">
+        </a>
+        <figcaption>After aligning a structured region of each protein, I measured Cα root-mean-square deviation (RMSD) across the 21 residues around the site. The first-pass ADK models showed a larger shift between states than within either state by median RMSD. A distinct phosphorylated model widened the spread in the second seed. Model pairs share predictions, so these distributions are descriptive.</figcaption>
+      </figure>
+
+      <p>Nine of ten phosphorylated ADK predictions placed a phosphate oxygen within 3.5 Å of Lys111 NZ. The remaining model placed them 6.08 Å apart. The recurring contact gave me a concrete measurement to test with MD, even though the predictions suggested more than one nearby backbone geometry.</p>
+
+      <h3>Matched molecular dynamics in GROMACS</h3>
+      <p>I started with one contact-containing prediction of the 362-residue human ADK protein (UniProt P55263). I kept the phosphate in one system and removed it in the other, preserving the coordinates of the heavy atoms shared by both. I used GROMACS 2026.3 with CHARMM36m, explicit water, and nominal 0.15 M NaCl. After minimization and 300 ps of restrained equilibration, I ran one 10 ns unrestrained trajectory per condition on an RTX 3070 Ti.</p>
+
+      <h3>What the trajectories showed</h3>
+      <p>I analyzed 10,001 saved frames per trajectory with MDTraj and NumPy. The nearest phosphate oxygen was within 3.5 Å of Lys111 NZ in <strong>9,535 frames (95.3%)</strong>, with a median distance of <strong>2.65 Å</strong>. In the unmodified trajectory, the Tyr77 hydroxyl oxygen had a median distance of <strong>9.44 Å</strong>. Using the same Tyr77 ring carbon in both states gave medians of 4.78 Å in the phosphorylated run and 9.75 Å in the unmodified run.</p>
+
+      <figure class="adk-figure">
+        <a class="adk-chart" href="adk_10ns_portfolio.png" data-adk-lightbox aria-label="Enlarge the 10 ns simulation figure">
+          <img src="adk_10ns_portfolio.png" width="2047" height="1575" loading="lazy"
+            alt="The full 10 ns distance traces, a zoom into the animation window showing a 7.14 Å peak at 5.492 ns, and overlapping local backbone RMSD traces.">
+        </a>
+        <figcaption>The top panel puts the animation window in the full simulation. In the middle panel, the longest excursion began at <strong>5.423 ns</strong>, peaked at <strong>7.14 Å</strong> at <strong>5.492 ns</strong>, and was back within 3.5 Å by <strong>5.638 ns</strong>. The bottom panel compares local backbone motion in the two conditions.</figcaption>
+      </figure>
+
+      <div class="finding adk-finding">
+        <p><strong>What I can conclude.</strong> The phosphorylated run shows a local contact that persisted for much of the trajectory and re-formed after separating. Local backbone RMSD medians were 1.86 Å in the phosphorylated run and 2.06 Å in the unmodified run, with overlapping traces. Whether Tyr77 phosphorylation drives a distinct backbone switch remains open. The 95.3% is a fraction of time-correlated frames from one run started with the contact close. An independent run from the 6.08 Å starting geometry would test whether it forms from farther apart.</p>
+      </div>
+
+      <h3>How I turned the data into an animation</h3>
+      <p>I exported 300 consecutive, core-aligned frames to Blender and used Molecular Nodes for the protein cartoon and highlighted side chains. The distance, dotted guide, clock, and plot playhead move with the sampled coordinates. I kept the camera fixed and rendered the molecule in Cycles, then composited the labels and graph over the close-up to keep them sharp.</p>
+
+      <details class="adk-details">
+        <summary>Simulation settings and measurement details</summary>
+        <ul>
+          <li>Full-length, ligand-free ADK with a common starting geometry. I used the dianionic CHARMM TP2 residue for phospho-Tyr77 and CHARMM-modified TIP3P water.</li>
+          <li>100 ps of temperature equilibration at 300 K, then 200 ps of pressure equilibration at 300 K with a 1 bar target. Production used a 2 fs timestep and saved one frame per ps.</li>
+          <li>The first nanosecond used automatic Particle Mesh Ewald tuning. The remaining 9 ns used the same 1.2 nm real-space Coulomb cutoff in both systems. In the appended portion, 95.1% of phosphorylated frames were within 3.5 Å.</li>
+          <li>The contact distance is the minimum of O2, O3, and O4 to Lys111 NZ in phosphorylated ADK. For the unmodified reference I measured Tyr77 OH to Lys111 NZ, plus Tyr77 CZ to Lys111 NZ in both conditions.</li>
+          <li>For the backbone comparison, I aligned Cα atoms in residues 160–362 to the first unmodified frame and measured local RMSD in residues 67–87.</li>
+        </ul>
+      </details>
+
+      <div class="adk-sources">
+        <p><strong>References</strong> <a href="https://doi.org/10.1038/s41586-024-07487-w">AlphaFold 3</a> · <a href="https://doi.org/10.1016/j.softx.2015.06.001">GROMACS</a> · <a href="https://doi.org/10.1038/nmeth.4067">CHARMM36m</a> · <a href="https://www.uniprot.org/uniprotkb/P55263/entry">UniProt P55263</a> · <a href="https://www.rcsb.org/structure/1FIN">PDB 1FIN</a> / <a href="https://www.rcsb.org/structure/1JST">1JST</a> / <a href="https://www.rcsb.org/structure/2MX4">2MX4</a></p>
+        <p>The figures and animation use AlphaFold Server predictions and are subject to the <a href="https://alphafoldserver.com/output-terms">AlphaFold Server Output Terms of Use</a>. I aligned the predictions, adapted one into a matched phosphorylation pair, simulated both structures in explicit solvent, and used the results to make the plots and animation. <a download="Legally Binding Terms of Use.txt" href="data:text/plain;charset=utf-8,This%20information%20is%20subject%20to%20AlphaFold%20Server%20Output%20Terms%20of%20Use%20found%20at%20alphafoldserver.com%2Foutput-terms.">Download the terms notice</a>.</p>
+      </div>
+    </section>
+
 
     <!-- TITIN I27 STEERED MD PROJECT -->
     <div class="project" id="project-titin-i27">
@@ -503,6 +756,93 @@
     }
   }
 </script>
+
+<script>
+  (() => {
+    const project = document.getElementById("project-adk");
+    const video = project.querySelector("#adk-video");
+    const player = project.querySelector("#adk-player");
+    const transport = project.querySelector("#adk-transport");
+    const play = project.querySelector("#adk-play");
+    const seek = project.querySelector("#adk-seek");
+    const runtime = project.querySelector("#adk-runtime");
+    const fullscreen = project.querySelector("#adk-fullscreen");
+    const chapters = project.querySelector("#adk-video-chapters");
+    const fps = 30;
+
+    const updateProgress = () => {
+      const frame = Math.min(299, Math.floor(video.currentTime * fps));
+      seek.value = frame;
+      seek.setAttribute("aria-valuetext", (5.380 + frame / 1000).toFixed(3) + " nanoseconds of simulation");
+      const seconds = Math.floor(video.currentTime);
+      runtime.textContent = "0:" + String(seconds).padStart(2, "0") + " / 0:10";
+    };
+    const seekFrame = (frame) => {
+      // Seek inside the target frame to account for MP4 timestamp rounding.
+      video.currentTime = (frame + 0.5) / fps;
+    };
+    const showControls = () => {
+      transport.hidden = false;
+      chapters.hidden = false;
+      video.controls = false;
+      fullscreen.hidden = !(document.fullscreenEnabled && player.requestFullscreen);
+      updateProgress();
+    };
+    if (video.readyState >= 1) showControls();
+    else video.addEventListener("loadedmetadata", showControls, { once: true });
+    play.addEventListener("click", () => {
+      if (!video.paused) {
+        video.pause();
+        return;
+      }
+      video.play().catch(() => { video.controls = true; });
+    });
+    video.addEventListener("play", () => { play.textContent = "Pause"; });
+    video.addEventListener("pause", () => { play.textContent = "Play"; });
+    video.addEventListener("timeupdate", updateProgress);
+    video.addEventListener("seeked", updateProgress);
+    seek.addEventListener("input", () => seekFrame(seek.valueAsNumber));
+    fullscreen.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === player) await document.exitFullscreen();
+        else await player.requestFullscreen();
+      } catch {
+        fullscreen.hidden = true;
+      }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      fullscreen.textContent = document.fullscreenElement === player ? "Exit full screen" : "Full screen";
+    });
+
+    chapters.addEventListener("click", (event) => {
+      const chapter = event.target.closest("button[data-adk-frame]");
+      if (chapter) seekFrame(Number(chapter.dataset.adkFrame) - 1);
+    });
+
+    let figureLink;
+    project.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-adk-lightbox]");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      figureLink = link;
+      openLightbox(link.href);
+    });
+    const restoreFocus = () => {
+      if (!figureLink) return;
+      figureLink.focus({ preventScroll: true });
+      figureLink = undefined;
+    };
+    lightbox.addEventListener("click", () => {
+      if (!lightbox.classList.contains("active")) restoreFocus();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !figureLink || !lightbox.classList.contains("active")) return;
+      closeLightbox({ target: lightbox });
+      restoreFocus();
+    });
+  })();
+</script>
+
 
 </body>
 </html>
