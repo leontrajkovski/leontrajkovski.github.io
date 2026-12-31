@@ -21,6 +21,10 @@
     }
   </script>
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto }
+    ::view-transition-group(root) { animation-duration: .2s }
+  }
   :root {
     color-scheme: dark;
     --paper: #100f13;
