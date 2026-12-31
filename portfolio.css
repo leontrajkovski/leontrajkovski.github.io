@@ -1,4 +1,95 @@
-/* Contact and project navigation shared by the two biology pages. */
+/* Shared layout for both portfolio pages. */
+.header-content,
+.feed,
+.computational-page {
+  width: min(1080px, calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px 36px;
+  padding: clamp(30px, 3.2vw, 46px) 0 clamp(23px, 2.1vw, 30px);
+}
+
+header h1 {
+  font: 350 clamp(1.48rem, 4.1vw, 2.65rem)/1.1 var(--sans);
+  letter-spacing: .15em;
+}
+
+header p {
+  margin-top: 12px;
+  color: var(--muted);
+  font: 500 .72rem/1.6 var(--sans);
+  letter-spacing: .10em;
+  text-transform: uppercase;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--back-border, #494052);
+  border-radius: 8px;
+  color: var(--copy);
+  background: var(--back-fill, #17141d);
+  font: 550 .72rem/1.35 var(--sans);
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.back-btn:hover { color: var(--text); border-color: var(--back-highlight, #9988ae); background: var(--back-hover, #252031); }
+
+.header-text { flex: 1 1 36rem; min-width: 0; }
+
+header .header-intro {
+  max-width: 80ch;
+  margin-top: 19px;
+  color: var(--copy);
+  font: 400 1.02rem/1.65 var(--serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+header .header-intro + .header-intro { margin-top: 8px; }
+
+header p a { color: var(--lavender, var(--teal)); text-underline-offset: .2em; }
+header p a:hover { color: var(--text); }
+
+@media (max-width: 640px) {
+  .header-content { gap: 14px; }
+  header h1 { letter-spacing: .095em; }
+  header .header-intro { margin-top: 13px; font-size: 1rem; line-height: 1.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-btn { transition: none; }
+}
+
+footer {
+  padding: 27px var(--gutter, 0px) 33px;
+  color: var(--muted);
+  font: 400 .76rem/1.6 var(--sans);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+footer a {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--lavender, var(--teal));
+  text-decoration-color: currentColor;
+  text-underline-offset: .2em;
+}
+
+footer a:hover { color: var(--text, #fff); }
+
 .header-contact {
   margin-top: .8rem;
   color: #f1edf3;
@@ -19,7 +110,11 @@
   cursor: pointer;
 }
 
-.header-contact button:hover { color: white; }
+.header-contact button:enabled:hover { color: white; }
+.header-contact button:disabled {
+  color: var(--lavender, var(--teal));
+  cursor: default;
+}
 .header-contact .email-address { display: block; user-select: all; font-weight: 400; }
 
 .project-index {

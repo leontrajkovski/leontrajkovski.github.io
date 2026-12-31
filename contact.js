@@ -7,13 +7,16 @@ copy.textContent = "Copy email";
 copy.setAttribute("aria-live", "polite");
 contact.append(copy);
 
-let resetLabel;
 copy.addEventListener("click", async () => {
+  // Lock immediately, including while the browser is writing the address.
+  copy.disabled = true;
   try {
     await navigator.clipboard.writeText(email);
     copy.textContent = "Copied!";
-    clearTimeout(resetLabel);
-    resetLabel = setTimeout(() => { copy.textContent = "Copy email"; }, 2200);
+    setTimeout(() => {
+      copy.textContent = "Copy email";
+      copy.disabled = false;
+    }, 2500);
   } catch {
     // If the browser blocks clipboard access, make the address selectable.
     const address = document.createElement("span");
