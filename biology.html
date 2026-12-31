@@ -409,22 +409,6 @@
     overflow-wrap: anywhere;
   }
 
-  .project-index {
-    display: flex;
-    align-items: baseline;
-    gap: 8px 24px;
-    padding: 16px 0;
-    font: 500 .78rem/1.45 var(--sans);
-  }
-
-  .project-index > strong {
-    color: var(--muted);
-    font-size: .71rem;
-    letter-spacing: .085em;
-    text-transform: uppercase;
-  }
-
-  .project-index ul,
   .project-references ul {
     display: flex;
     flex-wrap: wrap;
@@ -434,7 +418,6 @@
     list-style: none;
   }
 
-  .project-index a,
   .project-references a {
     display: block;
     padding: 5px 9px;
@@ -443,12 +426,6 @@
     color: var(--copy);
     text-decoration: none;
     transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
-  }
-
-  .project-index a:hover {
-    border-color: var(--line);
-    background: var(--surface);
-    color: var(--lavender);
   }
 
   .project > .project-media,
@@ -543,20 +520,10 @@
 
   header .header-intro + .header-intro { margin-top: 8px; }
 
-  header .header-contact {
-    color: var(--text);
-    font: 500 .91rem/1.65 var(--sans);
-    letter-spacing: normal;
-    text-transform: none;
-  }
-
   header p a, footer a { color: var(--lavender); text-underline-offset: .2em; }
   header p a:hover, footer a:hover { color: var(--text); }
-  .header-contact a, footer a { display: inline-block; }
+  footer a { display: inline-block; }
   .finding p + p { margin-top: 6px; }
-  .project-index { scroll-margin-top: 14px; }
-  .project-index ul { column-gap: 4px; }
-  .project-index a { padding-inline: 7px; }
   #project-jacs { padding-top: clamp(30px, 3.5vw, 44px); }
   #project-jacs .meta { margin-bottom: 15px; }
   #project-jacs > .project-media { margin-top: 20px; }
@@ -683,8 +650,7 @@
     .header-content { gap: 14px; }
     header h1 { letter-spacing: .095em; }
     header .header-intro { margin-top: 13px; font-size: 1rem; line-height: 1.55; }
-    .project-index { padding-block: 14px; }
-    .project-index li, .project-references li { min-width: 0; overflow-wrap: anywhere; }
+    .project-references li { min-width: 0; overflow-wrap: anywhere; }
     .project p, .project .meta, .adk-details li { overflow-wrap: anywhere; }
     #project-jacs .filled-grid {
       aspect-ratio: auto;
@@ -700,7 +666,6 @@
     #project-jacs .filled-grid > :nth-child(2) { aspect-ratio: 4 / 3; }
     #project-jacs .filled-grid > :nth-child(n+3) { aspect-ratio: 4 / 3; }
     #project-atp-synthase .filled-grid { grid-template-columns: minmax(0, 1fr); }
-    .project-index { flex-direction: column; }
     .project-media-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .titin-showcase {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -725,6 +690,8 @@
     *, *::before, *::after { transition: none !important; }
   }
 </style>
+<link rel="stylesheet" href="portfolio.css">
+<script src="contact.js" defer></script>
 <link rel="stylesheet" href="lightbox.css">
 </head>
 <body>
@@ -736,7 +703,7 @@
       <p>Structural Biology · Molecular Visualization · Bioinformatics</p>
       <p class="header-intro">I’m a Grade 11 student in Ontario. I got into structural biology through 3D animation, which I’ve been doing in Blender for four years. I’m especially curious about proteins that can take on many different shapes and how that flexibility affects what they do.</p>
       <p class="header-intro">I use Python to measure how proteins move in simulations, then animate what I find in Blender. In my <a href="#project-adk">adenosine kinase project</a>, you can watch a contact between two amino acids break and re-form while a graph tracks the distance frame by frame.</p>
-      <p class="header-contact">I’m looking for a summer research placement. <a href="mailto:leontrajkovski9@gmail.com">Get in touch</a></p>
+      <p class="header-contact"><span>I’m looking for a summer research placement.</span> <a href="mailto:leontrajkovski9@gmail.com">Get in touch</a></p>
     </div>
     <a href="index.html" class="back-btn">← Back to Hub</a>
   </div>

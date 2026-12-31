@@ -1,0 +1,97 @@
+/* Contact and project navigation shared by the two biology pages. */
+.header-contact {
+  margin-top: .8rem;
+  color: #f1edf3;
+  font: 600 .91rem/1.65 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.header-contact a { display: inline-block; text-decoration-color: currentColor; }
+.header-contact button {
+  margin-left: .8rem;
+  padding: .3rem 0;
+  background: none;
+  border: 0;
+  font: 450 .83rem/1.5 var(--sans);
+  color: #bfbdc8;
+  cursor: pointer;
+}
+
+.header-contact button:hover { color: white; }
+.header-contact .email-address { display: block; user-select: all; font-weight: 400; }
+
+.project-index {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem 1.25rem;
+  padding: .8rem 1.25rem;
+  background: var(--menu-background, #24202e);
+  border-radius: 8px;
+  font: 500 .8rem/1.4 var(--sans);
+  scroll-margin-top: 14px;
+}
+
+.project-index strong {
+  color: var(--lavender, var(--teal));
+  font: 600 .72rem/1.4 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.project-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-index a {
+  display: block;
+  padding: .45rem;
+  border-radius: 5px;
+  color: #f2f0f5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.project-index a:is(:hover, :focus-visible) {
+  color: white;
+  background: #ffffff14;
+}
+
+/* Keep the longer structural index in balanced rows on smaller screens. */
+@media (max-width: 1180px) {
+  .feed .project-index ul {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .feed .project-index { flex-direction: column; align-items: stretch; }
+}
+
+@media (max-width: 790px) {
+  .feed .project-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .project-index {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+
+  .project-index ul { margin-inline: -.45rem; }
+  .project-index a { padding-block: .65rem; }
+}
+
+@media (max-width: 540px) {
+  .header-contact span { display: block; }
+  .header-contact a, .header-contact button { padding-block: .55rem; }
+}

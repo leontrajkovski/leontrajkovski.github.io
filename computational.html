@@ -25,24 +25,29 @@
     a { color: inherit; text-underline-offset: .22em; text-decoration-color: #797f84 }
     a:hover, button:hover, summary:hover { color: white; text-decoration-color: var(--accent) }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
-    header, footer, nav, .choices {
+    header, footer, .choices {
       display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
     }
     header, footer { justify-content: space-between }
-    header, footer, nav, .choices, summary, table {
+    header, footer, .choices, summary, table {
       font-family: var(--sans); font-size: .84rem;
     }
     header { padding: clamp(1.8rem, 3.2vw, 2.9rem) 0 1.3rem }
-    header a, footer a, nav a { text-decoration: none }
+    header a, footer a { text-decoration: none }
     .name { font-size: clamp(1.2rem, 2.4vw, 1.75rem); font-weight: 300; letter-spacing: .15em }
     .back { color: #d2d6dc; letter-spacing: .04em }
-    .intro { padding: clamp(1.2rem, 2.4vw, 2rem) 0 1rem }
+    .intro { padding: .9rem 0 1.75rem }
     h1, h2 { font-weight: 400; line-height: 1.15; text-wrap: balance }
     h1 { font-size: clamp(2rem, 5.2vw, 4.15rem); letter-spacing: -.035em }
-    .intro p { margin: 1rem 0 1.6rem; max-width: 42em; font-size: clamp(1.06rem, 1.6vw, 1.2rem) }
-    nav { gap: .5rem 1.55rem; font-weight: 500 }
-    nav span { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
-    nav a:hover, footer a:hover, .back:hover { color: var(--teal) }
+    .intro > p { max-width: 80ch }
+    .intro h1 + p { margin-top: 1.15rem }
+    .intro p + p { margin-top: .55rem }
+    .intro a, footer a:hover, .back:hover { color: var(--teal) }
+    .intro a:hover { color: white }
+    .project-index { --menu-background: #19272c }
+    @media (min-width: 641px) {
+      .project-index { width: fit-content; max-width: 100% }
+    }
     article {
       padding-block: clamp(2rem, 4vw, 3.6rem);
       display: grid; grid-template-columns: 4fr 5fr; gap: 1.6rem clamp(2rem, 5vw, 4.8rem);
@@ -95,15 +100,15 @@
       .comparison { margin: 0 }
       header { padding: 1.35rem 0 }
       .story { max-width: 42rem }
-      nav { gap: .5rem 1.25rem }
     }
     @media (max-width: 440px) {
       .name { font-size: .91rem; letter-spacing: .09em }
-      nav span { display: none }
       .choices { gap: 1.25rem }
       body { font-size: 1rem }
     }
   </style>
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="contact.js" defer></script>
   <link rel="stylesheet" href="lightbox.css">
 </head>
 <body>
@@ -114,13 +119,18 @@
   <main>
     <div class="intro">
       <h1>Computational Biology</h1>
-      <p>I use Python to study how proteins interact with small molecules. Can a model spot the residues that make contact using only the protein sequence?</p>
-      <nav aria-label="Projects">
-        <span>Projects</span>
-        <a href="#esm2">ESM-2 study</a>
-        <a href="#contact-explorer">Contact Explorer</a>
-      </nav>
+      <p>I’m a Grade 11 IB student in Ontario. I’ve been working in Blender for four years, and I’m now learning the math behind machine learning. When I animate a protein in 3D, I can see where a small molecule sits. Could a model pick out the amino acids touching it from the protein sequence alone?</p>
+      <p>In my <a href="#esm2">ESM-2 study</a>, I used Python to compare predictions with contacts recorded in experimental structures. One amino acid, Ser39, ranked near the top even though it had no recorded contact. I opened the structure in ChimeraX and measured the gap myself.</p>
+      <p class="header-contact"><span>I’m looking for a summer research placement.</span> <a href="mailto:leontrajkovski9@gmail.com">Get in touch</a></p>
     </div>
+
+    <nav id="projects" class="project-index" aria-label="Jump to a project">
+      <strong>Projects</strong>
+      <ul>
+        <li><a href="#esm2">ESM-2 study</a></li>
+        <li><a href="#contact-explorer">Contact Explorer</a></li>
+      </ul>
+    </nav>
 
     <article id="esm2">
       <div class="story">
