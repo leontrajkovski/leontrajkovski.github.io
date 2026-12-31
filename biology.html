@@ -75,7 +75,6 @@
     flex-wrap: wrap;
     gap: 22px 36px;
     padding: clamp(30px, 3.2vw, 46px) 0 clamp(23px, 2.1vw, 30px);
-    border-bottom: 1px solid var(--line);
   }
 
   header h1 {
@@ -115,7 +114,6 @@
     scroll-margin-top: 18px;
   }
 
-  .project + .project { border-top: 1px solid var(--line); }
   #project-titin-i27, #project-trka { --accent: #e3afd1; }
   #project-2mx4 { --accent: #bcc0fa; }
   #project-membrane { --accent: #e4bf82; }
@@ -394,7 +392,6 @@
   .adk-sources {
     margin-top: 24px;
     padding-top: 16px;
-    border-top: 1px solid var(--line);
   }
 
   .adk-sources p {
@@ -406,83 +403,17 @@
 
   footer {
     padding: 27px var(--gutter) 33px;
-    border-top: 1px solid var(--line);
     color: var(--muted);
     font: 400 .76rem/1.6 var(--sans);
     text-align: center;
     overflow-wrap: anywhere;
   }
 
-  html:has(.lightbox-overlay[open]) { overflow: hidden; }
-
-  .lightbox-overlay {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: clamp(12px, 3vw, 40px);
-    border: 0;
-    background: transparent;
-    color: var(--text);
-  }
-
-  .lightbox-overlay[open] {
-    display: grid;
-    place-items: center;
-  }
-
-  .lightbox-overlay::backdrop { background: #09070ded; }
-  .lightbox-close {
-    position: absolute;
-    z-index: 1;
-    top: 12px;
-    right: 12px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border-radius: 50%;
-    border: 1px solid #5b4f65;
-    background: #17121e;
-    color: var(--text);
-    font: 400 1.45rem/1 var(--sans);
-    cursor: pointer;
-  }
-
-  .lightbox-close:hover { border-color: var(--lavender); }
-
-  .lightbox-zoom {
-    display: block;
-    max-width: 100%;
-    padding: 0;
-    overflow: hidden;
-    border: 1px solid #5b4f65;
-    border-radius: 8px;
-    background: var(--canvas);
-    cursor: zoom-in;
-  }
-
-  .lightbox-img {
-    width: auto;
-    height: auto;
-    max-height: 87dvh;
-    object-fit: contain;
-    transition: transform 180ms ease;
-  }
-
-  .lightbox-zoom[aria-pressed="true"] { cursor: zoom-out; }
-  .lightbox-zoom[aria-pressed="true"] img { transform: scale(2); }
-
   .project-index {
     display: flex;
     align-items: baseline;
     gap: 8px 24px;
     padding: 16px 0;
-    border-bottom: 1px solid var(--line);
     font: 500 .78rem/1.45 var(--sans);
   }
 
@@ -647,7 +578,6 @@
 
   .project-archive {
     padding-block: clamp(29px, 5vw, 61px);
-    border-top: 1px solid var(--line);
   }
 
   .project-archive > h2 {
@@ -795,6 +725,7 @@
     *, *::before, *::after { transition: none !important; }
   }
 </style>
+<link rel="stylesheet" href="lightbox.css">
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
@@ -1389,6 +1320,7 @@ def phosphate_contact_fraction(trajectory):
   </button>
 </dialog>
 
+<script src="lightbox.js"></script>
 <script>
   (() => {
     const video = document.getElementById("adk-video");
@@ -1460,55 +1392,7 @@ def phosphate_contact_fraction(trajectory):
       }
     });
 
-    if (typeof dialog.showModal !== "function") return;
-
-    const picture = document.getElementById("lightbox-target");
-    const zoom = dialog.querySelector(".lightbox-zoom");
-    let opener;
-
-    document.querySelector(".feed").addEventListener("click", (event) => {
-      const link = event.target.closest("[data-portfolio-lightbox]");
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      opener = link;
-      zoom.setAttribute("aria-pressed", "false");
-      picture.style.transformOrigin = "";
-      picture.alt = link.querySelector("img").alt;
-      picture.src = link.href;
-      dialog.showModal();
-      refreshPlayback();
-    });
-
-    function setZoomOrigin(event) {
-      const frame = zoom.getBoundingClientRect();
-      const x = (event.clientX - frame.left) / frame.width * 100;
-      const y = (event.clientY - frame.top) / frame.height * 100;
-      picture.style.transformOrigin = x + "% " + y + "%";
-    }
-
-    zoom.addEventListener("click", (event) => {
-      const enabled = zoom.getAttribute("aria-pressed") === "false";
-      if (enabled && event.detail > 0) setZoomOrigin(event);
-      else picture.style.transformOrigin = "";
-      zoom.setAttribute("aria-pressed", String(enabled));
-    });
-
-    zoom.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "mouse" && zoom.getAttribute("aria-pressed") === "true") {
-        setZoomOrigin(event);
-      }
-    });
-
-    dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener("close", () => {
-      if (dialog.open) return;
-      picture.removeAttribute("src");
-      opener?.focus({ preventScroll: true });
-      opener = undefined;
-    });
+    setupLightbox(refreshPlayback);
   })();
 </script>
 

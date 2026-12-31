@@ -38,11 +38,6 @@
     .panel:focus-visible, button:focus-visible { outline: 2px solid white; outline-offset: -4px }
     .structural { background: #091313 }
     .computational { background: #081217 }
-    .computational::before {
-      content: ""; position: absolute; inset: 0 auto 0 0; width: 1px;
-      background: linear-gradient(transparent, #b8f5ec85 40%, #b8f5ec85 60%, transparent);
-      opacity: .55; transition: opacity var(--glide);
-    }
     .reel, .sequence {
       transform: scale(var(--magnify));
       filter: saturate(var(--saturation)) brightness(var(--brightness));
@@ -54,7 +49,8 @@
     .reel { z-index: -2 }
     .reel video { object-fit: cover; opacity: 0; transition: opacity 1s }
     .reel video.visible { opacity: 1 }
-    .reel video.portrait { object-fit: contain; background: #050505 }
+    /* Match the black in the Titin frames as the portrait clip gains space on either side. */
+    .reel video.portrait { object-fit: contain; background: #000 }
     .panel::after {
       content: ""; z-index: -1;
       background: linear-gradient(to bottom, #040709f7, #06090bb0 21%, #04070a64 32%, #04080bbc 52%, #05080954 76%, #040709e8);
@@ -95,13 +91,8 @@
       margin: 1rem auto 1.7rem; max-width: 26em; color: #e0e4e4;
       font: 1.02rem/1.6 Georgia, serif; text-wrap: balance;
     }
-    .enter { display: inline-flex; align-items: center; gap: .85rem; position: relative }
-    .enter::after {
-      content: ""; position: absolute; inset: auto 0 -.55rem; height: 1px;
-      background: var(--accent); transform: scaleX(var(--highlight)); transform-origin: left;
-      transition: transform var(--glide);
-    }
-    .enter svg { transition: transform var(--glide) }
+    .enter { display: inline-block; transition: color .25s }
+    .panel:is(:hover, :focus-visible) .enter { color: var(--accent) }
     .foot { position: absolute; bottom: 2rem; color: #c0cbcf; font-size: .64rem }
     .structural .foot { left: 2rem }
     .computational .foot { right: 2rem }
@@ -127,10 +118,8 @@
       .panel { flex-grow: calc(1 + .56 * var(--highlight)); --magnify: calc(1 + .055 * var(--highlight)) }
       .copy { transform: translateY(calc(-6px * var(--highlight))) }
       h2 { transform: scale(calc(1 + .035 * var(--highlight))) }
-      .enter svg { transform: translateX(calc(6px * var(--highlight))) }
     }
     @media (min-width: 841px) and (hover: hover) and (pointer: fine) {
-      .hub:has(.panel:hover) .computational::before { opacity: 1 }
       .hub:has(.panel:hover):not(:has(.panel:focus-visible)) .panel:not(:hover) {
         --saturation: .4; --brightness: .72;
       }
@@ -142,8 +131,7 @@
       h1 { font-size: clamp(1.15rem, 5.7vw, 1.75rem); letter-spacing: .14em }
       header p { font-size: .61rem; line-height: 1.6; letter-spacing: .12em; margin-top: .3rem; text-wrap: balance }
       .panel { flex-basis: auto; min-height: 50svh; padding: 6rem 1rem 3rem }
-      .computational { padding: 4.5rem 1rem 5.5rem; border-top: 1px solid #c2ecea42 }
-      .computational::before { display: none }
+      .computational { padding: 4.5rem 1rem 5.5rem }
       .status { font-size: .58rem; bottom: calc(100% + .55rem) }
       .copy p { font-size: .95rem; margin: .6rem auto 1rem; max-width: 22em }
       h2 { font-size: clamp(1.04rem, 4.65vw, 1.55rem); letter-spacing: .065em }
@@ -177,7 +165,7 @@
       <div class="copy">
         <h2>Structural Biology</h2>
         <p>I use molecular simulations and Blender to show how proteins move and change shape.</p>
-        <span class="enter">View projects <svg width="23" height="14" viewBox="0 0 23 14" aria-hidden="true"><path d="M0 7h21m-6-6 6 6-6 6" fill="none" stroke="currentColor"/></svg></span>
+        <span class="enter">View projects</span>
       </div>
       <span class="foot" aria-hidden="true">Molecular visualization</span>
     </a>
@@ -197,7 +185,7 @@ LAYGVLRPLS</pre></div>
         <span class="status">Work in progress</span>
         <h2>Computational Biology</h2>
         <p>I use Python and machine learning to explore what protein sequences reveal about molecular contacts.</p>
-        <span class="enter">View projects <svg width="23" height="14" viewBox="0 0 23 14" aria-hidden="true"><path d="M0 7h21m-6-6 6 6-6 6" fill="none" stroke="currentColor"/></svg></span>
+        <span class="enter">View projects</span>
       </div>
       <span class="foot" aria-hidden="true">Renalase · Q5VYX0</span>
     </a>
@@ -295,8 +283,16 @@ LAYGVLRPLS</pre></div>
     }
     toggle.onclick = () => { paused = !paused; update() };
     document.addEventListener('visibilitychange', update);
-    reduce.addEventListener('change', () => { paused = reduce.matches; update() });
-    update();
+    function resetMotion() {
+      paused = reduce.matches;
+      update();
+    }
+    // Back/forward can restore the old page, including its paused state.
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) resetMotion();
+    });
+    reduce.addEventListener('change', resetMotion);
+    resetMotion();
   </script>
 </body>
 </html>

@@ -1,0 +1,74 @@
+/* Keep the project in place while the viewer locks scrolling. */
+html { scrollbar-gutter: stable; }
+html:has(.lightbox-overlay[open]) { overflow: hidden; }
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 3vw, 40px);
+  border: 0;
+  background: transparent;
+  color: var(--text, #f2f1ef);
+}
+
+.lightbox-overlay[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+.lightbox-overlay::backdrop { background: #09070ded; }
+.lightbox-close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #5b4f65;
+  background: #17121e;
+  color: var(--text, #f2f1ef);
+  font: 400 1.45rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.lightbox-close:hover { border-color: var(--lavender, #86d8d7); }
+
+.lightbox-zoom {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #5b4f65;
+  border-radius: 8px;
+  background: var(--canvas, #100f13);
+  cursor: zoom-in;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 87vh;
+  max-height: 87dvh;
+  object-fit: contain;
+  transition: transform 180ms ease;
+}
+
+.lightbox-zoom[aria-pressed="true"] { cursor: zoom-out; }
+.lightbox-zoom[aria-pressed="true"] img { transform: scale(2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-img { transition: none; }
+}

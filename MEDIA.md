@@ -17,6 +17,12 @@ Use H.264 MP4. Keep hub subjects in the centre of a square frame, about 1080 × 
 
 The right panel cycles through whichever hub clips are present. Its fallback shows the first 90 residues of human renalase ([UniProt Q5VYX0](https://www.uniprot.org/uniprotkb/Q5VYX0/entry)), highlighting positions 35, 39 and 71. The structural panel uses the five existing video files in the repository root.
 
+## Adding still images
+
+Place each new `<img>` directly inside a `<figure>` in `computational.html`, with descriptive alt text and a caption. The page automatically opens these images in the Structural Biology viewer. The slot for `layer-comparison.png` is already wired up. Keep the figure free of direct links to image files so a click stays on the project page.
+
+When previewing, open a figure, zoom, then click beside it or press Escape. Check that the same project and selected view are still visible.
+
 ## Current images
 
 | File | Source |
