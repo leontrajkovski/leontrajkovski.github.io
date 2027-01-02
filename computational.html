@@ -175,7 +175,7 @@
         <h1>LEON TRAJKOVSKI</h1>
         <p>Computational Biology · Machine Learning · Protein Sequences</p>
         <p class="header-intro">I’m a Grade 11 IB student in Ontario. I got into proteins through 3D animation in Blender. While working on my <a href="biology.html">structural biology projects</a>, I started using Python to measure the things I was animating.</p>
-        <p class="header-intro">Here I’m learning how to work with protein sequences. In my <a href="#esm2">ESM-2 project</a>, I compared four models and went back to the 3D structure to see what it got right and where it went wrong.</p>
+        <p class="header-intro">Here I’m learning how to work with protein sequences. In my <a href="#esm2">ESM-2 project</a>, I compared four classifiers and went back to the 3D structure to see where they got it right and where they went wrong.</p>
         <p class="header-contact"><span>I’m looking for a summer research placement.</span> <a href="mailto:leontrajkovski9@gmail.com">Get in touch</a></p>
       </div>
       <a href="index.html" class="back-btn">← Back to Hub</a>
@@ -197,11 +197,11 @@
           <h2>Predicting ligand contacts with ESM‑2</h2>
           <p class="tools">Python · PyTorch · Logistic regression · Blender</p>
           <p>In ChimeraX, I can pick two atoms and measure the distance between them. What if all I had was the protein’s sequence? Could I still pick out the amino acids that touch a small molecule?</p>
-          <p>For my first machine learning project, I trained four small models to rank the amino acids most likely to have a recorded contact. Then I used Blender to see where their predictions landed.</p>
+          <p>For my first machine learning project, I trained four classifiers to rank amino acids by how likely they were to have a recorded contact. One used just the amino acid letter. The other three each used a different layer of ESM-2 (1, 3 or 6). I used Blender to see where their predictions landed.</p>
         </div>
         <figure class="film">
           <video controls playsinline muted preload="metadata" poster="media/computational/renalase-ser39.webp"
-            width="1920" height="1080" src="media/computational/renalase.mp4?v=28" aria-label="Comparing the models on human renalase" aria-describedby="film-note">
+            width="1920" height="1080" src="media/computational/renalase.mp4?v=28" aria-label="Comparing the four classifiers on human renalase" aria-describedby="film-note">
             <a href="media/computational/renalase.mp4?v=28">Watch the renalase animation</a>
           </video>
           <figcaption id="film-note">I used human renalase for this animation. The coloured atoms and bonds show FAD, a small molecule that sits in a pocket in the protein.</figcaption>
@@ -213,8 +213,8 @@
         <div>
           <h3>Two lysines, two different scores</h3>
           <p>Lys35 and Lys71 are both lysines. In the sequence, they’re both written as K. In the structure, Lys35 is just <strong>3.087 Å</strong> from FAD, while Lys71 is <strong>15.926 Å</strong> away.</p>
-          <p>My simplest model only sees the letter, so it gives both lysines the same score. ESM-2 learned from protein sequences and uses the other letters to describe each amino acid in context.</p>
-          <p>I took those descriptions from three different stages of ESM-2, called layers. For each layer, I trained a classifier to turn the descriptions into a score for each position. Try switching between <em>Identity</em> and <em>Layer 6</em>.</p>
+          <p>My baseline classifier only sees the letter K, so it gives both lysines the same score. ESM-2 uses the rest of the sequence to describe each lysine in context.</p>
+          <p>Try switching between <em>Identity</em> and <em>Layer 6</em>. The first view shows the baseline scores. The second shows what happens when the classifier can use that context.</p>
           <table aria-label="Classifier scores for two lysines">
             <thead><tr><th>Position</th><th>Identity</th><th>Layer 6</th></tr></thead>
             <tbody><tr><td>Lys35</td><td>0.072</td><td>0.978</td></tr>
@@ -239,8 +239,8 @@
       <section class="study-row">
         <div>
           <h3>How well did it work?</h3>
-          <p>I trained the classifiers on 25 human proteins and tested them on six others. I used a database called Pfam to group related proteins. I kept each group together so the same family wouldn’t appear in both sets.</p>
-          <p>Out of 1,619 amino acids I could score in the test set, 209 had a recorded contact. I wanted to know how many of those would show up near the top of each model’s list.</p>
+          <p>For the final comparison, I trained all four classifiers on the same 25 human proteins and tested them on six others. I used a database called Pfam to group related proteins. I kept each group together, including proteins linked indirectly, so the same family wouldn’t appear in both sets.</p>
+          <p>Out of 1,619 amino acids I could score in the test set, 209 had a recorded contact. I wanted to know how many of those would show up near the top of each classifier’s list.</p>
           <p>I used <em>average precision</em>, which rewards putting contacts near the top of the list. Layer 6 did best at <strong>54.83%</strong>, compared with <strong>16.74%</strong> using just the amino acid letter.</p>
         </div>
         <figure id="results">
@@ -259,9 +259,9 @@
         </summary>
         <div class="study-row">
           <div>
-            <p>I kept ESM-2 fixed. From each of layers 1, 3 and 6, I got 320 numbers describing each amino acid in context. I trained a separate logistic regression classifier for each layer.</p>
-            <p>Each classifier learned 320 weights and a bias. I scaled each input using the fitting data, multiplied it by its weight, added everything up along with the bias, then used a sigmoid function to get a score between 0 and 1.</p>
-            <p>I grouped proteins that shared Pfam families, including indirect links. After validation, I refit all four classifiers on 7,030 positions from 21 training and four validation proteins. Positions with uncertain labels stayed in the sequences, but I left them out of the loss and the evaluation.</p>
+            <p>I used logistic regression for all four classifiers. The identity baseline learned one weight for each of the 20 amino acid letters. For the other three, I kept ESM-2 fixed and took 320 numbers per position from each of layers 1, 3 and 6.</p>
+            <p>Each layer had its own classifier with 320 weights. All four classifiers also learned a bias. To get a score, I scaled the inputs using the training data, multiplied each by its weight and added up the results. I added the bias, then used a sigmoid function to get a number between 0 and 1.</p>
+            <p>I first trained on 21 proteins and checked the results on four validation proteins. Then I trained all four classifiers again from scratch on the 7,030 labelled positions across those 25 proteins. I kept positions with uncertain labels in the sequences but left them out of the loss and evaluation. The six test proteins stayed separate throughout.</p>
           </div>
           <div>
             <p>I used contacts recorded in LIGYSIS with any of the small molecules I included. Working down the ranked list, I measured precision at each recorded contact and averaged those values. I counted tied scores together.</p>
