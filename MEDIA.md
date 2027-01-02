@@ -10,7 +10,7 @@ The ESM-2 section lives at `computational.html#esm2`. Use [media/computational/]
 | `hub-02.mp4` | Clean Ser39 push-in, 5 seconds |
 | `renalase.mp4` | Labelled 20-second film with playback controls on the study page |
 
-Export silent H.264, 1920 × 1080, 30 fps. The hub crops each clip to the panel on desktop and mobile. The fallback is `renalase-fad.webp`. GitHub Pages builds the optional video list from files.txt.
+Export silent H.264, 1920 × 1080, 30 fps. The hub frames each clip separately and crossfades between them. The fallback is `renalase-fad.webp`. The study film uses a native player with the Ser39 close-up as its poster.
 
 ## Figures
 

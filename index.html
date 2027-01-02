@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leon Trajkovski | Structural &amp; Computational Biology</title>
   <meta name="description" content="My projects in molecular visualization, molecular dynamics and machine learning for proteins.">
+  <meta property="og:title" content="Leon Trajkovski | Structural &amp; Computational Biology">
+  <meta property="og:description" content="My work with protein structures, molecular simulations, Blender and machine learning.">
+  <meta property="og:image" content="https://leontrajkovski.github.io/media/computational/renalase-fad.webp">
   <meta name="theme-color" content="#100f13">
   <style>
     * { box-sizing: border-box }
@@ -57,7 +60,10 @@
       opacity: calc(1 - .16 * var(--highlight)); transition: opacity var(--glide);
     }
     .sequence { z-index: -3; background: #101719 url("media/computational/renalase-fad.webp") center / cover no-repeat }
-    .computational video.pocket { object-position: 44% center }
+    .computational .reel video { transition: opacity .6s ease-in-out }
+    .computational .reel video.orbit { opacity: 1 }
+    @media (prefers-reduced-motion: reduce) { .computational .reel video { transition: none } }
+    .computational video.pocket { object-position: 43% center }
     .copy {
       width: 100%; text-shadow: 0 2px 8px #000, 0 1px 22px #010508;
       position: relative; transition: opacity var(--glide), transform var(--glide);
@@ -157,7 +163,7 @@
       <div class="reel" aria-hidden="true"></div>
       <div class="copy">
         <h2>Computational Biology</h2>
-        <p>I use Python and machine learning to explore what protein sequences reveal about molecular contacts.</p>
+        <p>I use Python to explore what a protein’s sequence can tell me about where small molecules bind.</p>
         <span class="enter">View projects</span>
       </div>
       <span class="foot" aria-hidden="true">Renalase · Q5VYX0</span>
@@ -213,7 +219,6 @@
         video.muted = video.loop = video.playsInline = true;
         video.preload = 'auto';
         if (clip.portrait) video.classList.add('portrait');
-        if (clip.pocket) video.classList.add('pocket');
         video.onerror = () => {
           if (pending !== clip) return;
           video.remove();
@@ -244,13 +249,69 @@
       return sync;
     }
     const players = [reel(document.querySelector('.structural'), structural)];
-    optionalMedia().then(available => {
-      const clips = [
-        { file: 'hub-01.mp4', name: 'Human renalase', seconds: 3 },
-        { file: 'hub-02.mp4', name: 'Ser39 and FAD', seconds: 5, pocket: true }
-      ].filter(clip => available(clip.file)).map(clip => ({...clip, file: 'media/computational/' + clip.file}));
-      if (clips.length) players.push(reel(document.querySelector('.computational'), clips));
-    });
+    // Keep each of the two short clips loaded. Start the incoming shot while the last one fades.
+    function renalaseReel(panel) {
+      const stage = panel.querySelector('.reel');
+      const caption = panel.querySelector('.foot');
+      const shots = [
+        { name: 'Human renalase', file: 'hub-01.mp4' },
+        { name: 'Ser39 and FAD', file: 'hub-02.mp4' }
+      ];
+      let active = 0;
+      function sync() {
+        shots.forEach(({ video }, i) => {
+          if (paused || document.hidden || i !== active) video.pause();
+          else video.play().catch(() => {});
+        });
+      }
+      function show(i) {
+        const shot = shots[i];
+        if (shot.failed || !shot.ready || (i !== active && (paused || document.hidden))) return;
+        const last = shots[active].video;
+        if (i !== active) {
+          last.classList.remove('visible');
+          setTimeout(() => { if (last !== shots[active].video) last.pause() }, 620);
+          shot.video.currentTime = 0;
+        }
+        active = i;
+        caption.textContent = shot.name;
+        shot.video.classList.add('visible');
+        if (!paused && !document.hidden) shot.video.play().catch(() => {});
+      }
+      shots.forEach((shot, i) => {
+        const video = document.createElement('video');
+        shot.video = video;
+        video.muted = video.playsInline = true;
+        video.preload = 'auto';
+        video.classList.add(i === 1 ? 'pocket' : 'orbit');
+        video.onloadeddata = () => {
+          shot.ready = true;
+          if (active === i || shots[active].video.ended) show(i);
+        };
+        video.ontimeupdate = () => {
+          if (active === i && video.duration - video.currentTime <= .65) show(1 - i);
+        };
+        video.onended = () => {
+          if (i !== active) return;
+          if (shots[1 - i].ready) show(1 - i);
+          else { video.currentTime = 0; sync() }
+        };
+        video.onerror = () => {
+          video.remove();
+          shot.failed = true;
+          shot.ready = false;
+          video.classList.remove('visible');
+          if (active === i) {
+            active = 1 - i;
+            show(active);
+          }
+        };
+        stage.append(video);
+        video.src = 'media/computational/' + shot.file;
+      });
+      return sync;
+    }
+    players.push(renalaseReel(document.querySelector('.computational')));
     function update() {
       toggle.classList.toggle('paused', paused);
       toggle.textContent = paused ? 'Play motion' : 'Pause motion';
