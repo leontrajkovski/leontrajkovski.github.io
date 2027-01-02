@@ -6,11 +6,11 @@ The ESM-2 section lives at `computational.html#esm2`. Use [media/computational/]
 
 | File | Use |
 | --- | --- |
-| `hub-01.mp4` | Clean renalase orbit, 3 seconds |
 | `hub-02.mp4` | Clean Ser39 push-in, 5 seconds |
-| `renalase.mp4` | Labelled 20-second film with playback controls on the study page |
+| `hub-01.mp4` | Clean renalase orbit, 3 seconds |
+| `renalase.mp4` | Labelled 28-second film with playback controls on the study page |
 
-Export silent H.264, 1920 × 1080, 30 fps. The hub frames each clip separately and crossfades between them. The fallback is `renalase-fad.webp`. The study film uses a native player with the Ser39 close-up as its poster.
+Export silent H.264, 1920 × 1080, 30 fps. The hub opens on the Ser39 close-up and crossfades to the amino acid identity orbit. The fallback is `renalase-ser39.webp`. The study film uses a native player with the Ser39 close-up as its poster.
 
 ## Figures
 

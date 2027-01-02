@@ -34,7 +34,7 @@
       padding: 13rem 1.2rem 10rem; color: inherit;
       transition: flex-grow var(--glide); --accent: #92e4dc;
       --highlight: 0; --magnify: 1;
-      --saturation: calc(.72 + .35 * var(--highlight));
+      --saturation: calc(.82 + .25 * var(--highlight));
       --brightness: calc(1 + .1 * var(--highlight));
       -webkit-tap-highlight-color: transparent;
     }
@@ -59,9 +59,9 @@
       background: linear-gradient(to bottom, #040709f7, #06090bb0 21%, #04070a64 32%, #04080bbc 52%, #05080954 76%, #040709e8);
       opacity: calc(1 - .16 * var(--highlight)); transition: opacity var(--glide);
     }
-    .sequence { z-index: -3; background: #101719 url("media/computational/renalase-fad.webp") center / cover no-repeat }
+    .sequence { z-index: -3; background: #101719 url("media/computational/renalase-ser39.webp") 43% center / cover no-repeat }
     .computational .reel video { transition: opacity .6s ease-in-out }
-    .computational .reel video.orbit { opacity: 1 }
+    .computational .reel video.pocket { opacity: 1 }
     @media (prefers-reduced-motion: reduce) { .computational .reel video { transition: none } }
     .computational video.pocket { object-position: 43% center }
     .copy {
@@ -111,7 +111,7 @@
     }
     @media (min-width: 841px) and (hover: hover) and (pointer: fine) {
       .hub:has(.panel:hover):not(:has(.panel:focus-visible)) .panel:not(:hover) {
-        --saturation: .4; --brightness: .72;
+        --saturation: .65; --brightness: .82;
       }
       .hub:has(.panel:hover):not(:has(.panel:focus-visible)) .panel:not(:hover) .copy { opacity: .85 }
     }
@@ -166,7 +166,7 @@
         <p>I use Python to explore what a protein’s sequence can tell me about where small molecules bind.</p>
         <span class="enter">View projects</span>
       </div>
-      <span class="foot" aria-hidden="true">Renalase · Q5VYX0</span>
+      <span class="foot" aria-hidden="true">Ser39 and FAD</span>
     </a>
 
     <button class="motion" type="button">Pause motion</button>
@@ -254,8 +254,8 @@
       const stage = panel.querySelector('.reel');
       const caption = panel.querySelector('.foot');
       const shots = [
-        { name: 'Human renalase', file: 'hub-01.mp4' },
-        { name: 'Ser39 and FAD', file: 'hub-02.mp4' }
+        { name: 'Ser39 and FAD', file: 'hub-02.mp4' },
+        { name: 'Amino acid identity', file: 'hub-01.mp4' }
       ];
       let active = 0;
       function sync() {
@@ -283,7 +283,7 @@
         shot.video = video;
         video.muted = video.playsInline = true;
         video.preload = 'auto';
-        video.classList.add(i === 1 ? 'pocket' : 'orbit');
+        video.classList.add(i === 0 ? 'pocket' : 'orbit');
         video.onloadeddata = () => {
           shot.ready = true;
           if (active === i || shots[active].video.ended) show(i);

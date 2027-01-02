@@ -30,8 +30,6 @@
     a { color: inherit; text-underline-offset: .22em; text-decoration-color: #797f84 }
     a:hover, button:hover, summary:hover { color: white; text-decoration-color: var(--accent) }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
-    .choices { display: flex; align-items: center; flex-wrap: wrap }
-    .choices, summary { font-family: var(--sans); font-size: .84rem }
     h2 { font-weight: 400; line-height: 1.15; text-wrap: balance }
     .project-index { --menu-background: #1e2529 }
     @media (min-width: 641px) {
@@ -55,57 +53,101 @@
       padding: 0; border: 0; border-radius: 6px; overflow: hidden;
       background: #000; cursor: zoom-in;
     }
-    .choices { gap: 1.6rem; margin: .4rem 0 .2rem }
-    .choices button {
-      background: transparent; border: 0;
-      color: var(--muted); padding: .55rem 0; font: inherit; cursor: pointer; min-height: 44px;
+    /* Put the switch immediately above its image and keep it still as views change. */
+    figure:has(.choices) { container-type: inline-size; min-width: 0 }
+    .choices {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+      padding: 5px; gap: 4px; margin: 0 0 .8rem; border-radius: 9px;
+      background: #1d2529;
     }
-    .choices button:hover { color: white }
-    .choices button[aria-pressed="true"] { color: var(--accent); font-weight: 700 }
+    .choices button {
+      color: #e4e9eb; background: #ffffff08; border: 0; border-radius: 5px;
+      padding: .5rem .7rem; min-height: 42px; cursor: pointer;
+      font: 550 .89rem/1.25 var(--sans); text-wrap: balance;
+    }
+    .choices button:hover { background: #ffffff18; color: white }
+    .choices button:focus-visible { outline-offset: 1px }
+    .choices button[aria-pressed="true"] {
+      background: var(--accent); color: #102024; font-weight: 700;
+    }
+    #molecule .choices { grid-auto-columns: auto }
+    #contact-explorer .choices { background: #2a2421 }
+    .choices ~ figcaption { margin-top: .75rem }
+    @container (max-width: 40rem) {
+      #molecule .choices { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr) }
+      .choices button { font-size: .855rem; padding-inline: .4rem }
+    }
+    @container (max-width: 28rem) {
+      .choices { padding: 4px; gap: 3px }
+      #molecule .choices { grid-template-columns: repeat(2, 1fr) }
+      #results .choices { grid-template-columns: .85fr 1fr 1.35fr }
+      .choices button { min-height: 44px; font-size: .825rem; padding-inline: .25rem }
+    }
     figcaption { font: .98rem/1.55 Georgia, serif }
     .credit { margin-top: .7rem; font: .82rem/1.6 var(--sans); color: var(--muted) }
-    details { margin-top: 1.3rem }
-    summary { cursor: pointer; color: var(--accent); padding: .4rem 0 }
     .notes { color: #c6c8ce; font-size: .94rem; margin-top: .75rem }
     /* Keep the figures large on wide displays without stretching the reading column. */
     body .header-content, body .computational-page {
       width: min(clamp(1080px, 77vw, 1360px), calc(100% - var(--gutter) * 2));
     }
     #esm2 { display: block; padding-block: clamp(2rem, 3.1vw, 3rem) .8rem; color: var(--copy) }
-    #esm2 section { margin-top: clamp(2rem, 3.7vw, 3.5rem) }
+    #esm2 section { margin-top: clamp(2.3rem, 3.4vw, 3.4rem) }
     .study-row {
       display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-      align-items: center; gap: 1.1rem clamp(1.8rem, 4.25vw, 4.25rem);
+      align-items: start; gap: 1.3rem clamp(1.8rem, 3.7vw, 4rem);
     }
     .study-row > div { max-width: 59ch }
     .study-row p { text-wrap: pretty }
     .cover h2 { font-size: clamp(2.25rem, 3.55vw, 3.45rem); line-height: 1.06; letter-spacing: -.032em; margin-bottom: .8rem }
     .tools { color: var(--muted); font: 500 .72rem/1.55 var(--sans); text-transform: uppercase; letter-spacing: .065em }
+    @media (min-width: 901px) {
+      .film { margin-top: .5rem }
+      .study-row:not(.cover) > div { padding-top: .25rem }
+    }
     .film video { aspect-ratio: 16/9; background: #0c1012; border-radius: 7px }
     .film figcaption, .sequence-plot figcaption { margin-top: .7rem }
-    #esm2 h3 { color: var(--ink); margin: 0 0 .95rem; font: 400 clamp(1.65rem, 2.45vw, 2.15rem)/1.15 var(--serif); letter-spacing: -.022em; text-wrap: balance }
-    #esm2 .choices { column-gap: clamp(.9rem, 1.35vw, 1.5rem); row-gap: 0 }
-    .choices button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .38em }
+    #esm2 h3 {
+      color: #a3e8d4; margin: 0 0 1.05rem;
+      font: 400 clamp(1.85rem, 2.65vw, 2.32rem)/1.1 var(--serif);
+      letter-spacing: -.024em; text-wrap: balance;
+    }
     #measurements img { aspect-ratio: 1339 / 810; object-fit: contain }
     #results img { aspect-ratio: auto }
-    #results .choices { margin: 0 0 .3rem }
-    #results figcaption { margin-top: .75rem }
-    .methods { margin-top: .65rem }
-    .methods summary { font-size: .92rem; width: fit-content }
+    .methods { margin-top: 1.45rem; border-radius: 9px; background: #192126 }
+    .methods summary {
+      display: flex; gap: 1rem; align-items: center; justify-content: space-between;
+      padding: 1rem 1.25rem; list-style: none; border-radius: inherit;
+      font: 400 clamp(1.12rem, 1.6vw, 1.4rem)/1.3 var(--serif);
+      color: #d2f4ef; cursor: pointer;
+    }
+    .methods summary::-webkit-details-marker { display: none }
+    .methods summary:hover { background: #243139 }
+    .methods .action {
+      color: var(--accent); font: 600 .86rem var(--sans); display: flex;
+      align-items: center; gap: .65rem; flex-shrink: 0;
+    }
+    .methods .action::after { content: "+"; font: 400 1.55rem/1 var(--sans) }
+    .methods[open] .action::after { content: "−" }
+    .methods[open] .show, .methods:not([open]) .hide { display: none }
+    .methods[open] { padding-bottom: 1.25rem }
+    .methods[open] .study-row { padding-inline: 1.25rem; margin-top: .3rem }
+    @media (max-width: 600px) {
+      .methods summary { padding: .95rem; gap: .6rem }
+      .methods .action span { display: none }
+      .methods[open] .study-row { padding-inline: .95rem }
+    }
     .methods .study-row { margin-top: 1rem; align-items: start; font-size: .99rem }
     #esm2 table { width: 100%; margin: .9rem 0; border-collapse: collapse; font: .85rem/1.45 var(--sans); font-variant-numeric: tabular-nums }
     td, th { text-align: right; font-weight: 400; padding: .42rem .6rem }
     td:first-child, th:first-child { text-align: left }
     th { color: var(--muted) }
     tbody tr:nth-child(odd) { background: #ffffff08 }
-    #molecule .key { display: flex; gap: .45rem; align-items: center; font: .78rem var(--sans); color: var(--muted); margin: .4rem 0 .8rem }
+    #molecule .key { display: flex; gap: .45rem; align-items: center; font: .78rem var(--sans); color: var(--muted); margin: .9rem 0 .7rem }
     #molecule .key::before { content: "Score"; margin-right: .3rem }
     #molecule .key i { width: 7.5rem; height: .55rem; background: linear-gradient(90deg,#35353d,#258967,#bcf5d7) }
     @media (max-width: 900px) {
       .study-row { grid-template-columns: minmax(0,1fr) }
       .study-row > div { max-width: 100% }
-      #esm2 .choices { column-gap: 1rem }
-      #esm2 .choices button { font-size: .8rem }
       #esm2 section { margin-top: 2.4rem }
       .cover h2 { max-width: 23ch }
     }
@@ -119,7 +161,6 @@
       .story { max-width: 42rem }
     }
     @media (max-width: 440px) {
-      .choices { gap: 1.25rem }
       body { font-size: 1rem }
     }
   </style>
@@ -160,11 +201,11 @@
         </div>
         <figure class="film">
           <video controls playsinline muted preload="metadata" poster="media/computational/renalase-ser39.webp"
-            width="1920" height="1080" src="media/computational/renalase.mp4" aria-label="Comparing the models on human renalase" aria-describedby="film-note">
-            <a href="media/computational/renalase.mp4">Watch the renalase animation</a>
+            width="1920" height="1080" src="media/computational/renalase.mp4?v=28" aria-label="Comparing the models on human renalase" aria-describedby="film-note">
+            <a href="media/computational/renalase.mp4?v=28">Watch the renalase animation</a>
           </video>
           <figcaption id="film-note">I used human renalase for this animation. The coloured atoms and bonds show FAD, a small molecule that sits in a pocket in the protein.</figcaption>
-          <p class="credit">20 seconds · Blender and Molecular Nodes · <a href="https://www.rcsb.org/structure/3QJ4">PDB 3QJ4</a>, chain B</p>
+          <p class="credit">28 seconds · Blender and Molecular Nodes · <a href="https://www.rcsb.org/structure/3QJ4">PDB 3QJ4</a>, chain B</p>
         </figure>
       </div>
 
@@ -181,7 +222,6 @@
           </table>
         </div>
         <figure id="molecule">
-          <img src="media/computational/renalase-layer6.webp" width="1920" height="1080" loading="lazy" alt="Layer 6 scores mapped onto human renalase. A cluster of bright mint residues surrounds the central pocket.">
           <div class="choices" role="group" aria-label="Choose a renalase view">
             <button type="button" aria-pressed="false" data-view="identity">Identity</button>
             <button type="button" aria-pressed="true" data-view="layer6">Layer 6</button>
@@ -190,6 +230,7 @@
             <button type="button" aria-pressed="false" data-view="contacts">Recorded contacts</button>
             <button type="button" aria-pressed="false" data-view="serine">Ser39</button>
           </div>
+          <img src="media/computational/renalase-layer6.webp" width="1920" height="1080" loading="lazy" alt="Layer 6 scores mapped onto human renalase. A cluster of bright mint residues surrounds the central pocket.">
           <div class="key" aria-label="Classifier score from zero to one">0<i></i>1</div>
           <figcaption aria-live="polite"><span>The brighter the green, the higher the score. Several of the highest scores cluster around the pocket. Select Show FAD to see where the molecule sits.</span></figcaption>
         </figure>
@@ -206,14 +247,16 @@
           <div class="choices" role="group" aria-label="Compare results">
             <button type="button" aria-pressed="true" data-view="layers">By layer</button>
             <button type="button" aria-pressed="false" data-view="proteins">By protein</button>
-            <button type="button" aria-pressed="false" data-view="curve">Precision and recall</button>
+            <button type="button" aria-pressed="false" data-view="curve">Precision &amp; recall</button>
           </div>
           <img src="media/computational/layer-comparison.png" width="2100" height="1095" alt="Pooled average precision was 16.74% for identity, 40.53% for layer 1, 42.43% for layer 3 and 54.83% for layer 6.">
           <figcaption aria-live="polite"><span>I ranked all 1,619 positions together here. Select By protein to see how much the results varied across the six proteins.</span></figcaption>
         </figure>
       </section>
       <details class="methods">
-        <summary>How I trained the classifiers and calculated average precision</summary>
+        <summary>How I trained the classifiers and calculated average precision
+          <span class="action" aria-hidden="true"><span class="show">Show methods</span><span class="hide">Hide methods</span></span>
+        </summary>
         <div class="study-row">
           <div>
             <p>I kept ESM-2 fixed. From each of layers 1, 3 and 6, I got 320 numbers describing each amino acid in context. I trained a separate logistic regression classifier for each layer.</p>
@@ -245,12 +288,12 @@
           <p class="credit">I picked these three examples after looking at the scores.</p>
         </div>
         <figure id="measurements">
-          <img id="structure" src="media/computational/3QJ4_B_Ser39_FAD401_min-distance_v01.png" loading="lazy" alt="Ser39 backbone carbon to FAD O3B, 5.915 Å">
           <div class="choices" role="group" aria-label="Choose a residue">
             <button type="button" aria-pressed="false" data-view="Lys35">Lys35</button>
             <button type="button" aria-pressed="true" data-view="Ser39">Ser39</button>
             <button type="button" aria-pressed="false" data-view="Lys71">Lys71</button>
           </div>
+          <img id="structure" src="media/computational/3QJ4_B_Ser39_FAD401_min-distance_v01.png" loading="lazy" alt="Ser39 backbone carbon to FAD O3B, 5.915 Å">
           <figcaption aria-live="polite"><span>Ser39 · 5.915 Å from FAD. Switch between the three views to compare the measurements. The zoom level changes between views.</span></figcaption>
         </figure>
       </section>
@@ -279,11 +322,11 @@
         <p class="notes">The app can take a minute to start if it’s been idle.</p>
       </div>
       <figure>
-        <img src="media/computational/explorer-structure.png" alt="Contact Explorer showing imatinib and nearby residues in the kinase structure" width="901" height="726" loading="lazy">
         <div class="choices" role="group" aria-label="Choose a Contact Explorer screenshot">
           <button type="button" aria-pressed="true" data-view="structure">3D view</button>
           <button type="button" aria-pressed="false" data-view="contacts">Contact table</button>
         </div>
+        <img src="media/computational/explorer-structure.png" alt="Contact Explorer showing imatinib and nearby residues in the kinase structure" width="901" height="726" loading="lazy">
         <figcaption aria-live="polite">
           <span>The app’s example structure shows imatinib in the binding pocket. Switch to the table to see the distances measured in this structure.</span>
           <p class="credit">Abl kinase with imatinib · <a href="https://www.rcsb.org/structure/1IEP">PDB 1IEP</a></p>
