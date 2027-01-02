@@ -56,19 +56,8 @@
       background: linear-gradient(to bottom, #040709f7, #06090bb0 21%, #04070a64 32%, #04080bbc 52%, #05080954 76%, #040709e8);
       opacity: calc(1 - .16 * var(--highlight)); transition: opacity var(--glide);
     }
-    /* Temporary text backdrop. Only visible until a computational clip plays. */
-    .sequence {
-      z-index: -3; display: grid; place-items: center;
-      background: radial-gradient(ellipse at 54% 45%, #103342, #050c11 78%);
-      overflow: hidden;
-    }
-    .sequence pre {
-      color: #79ced1; margin: 0; opacity: .52; text-align: left;
-      font: 500 clamp(1.6rem, 3.45vw, 4.1rem)/1.42 Consolas, monospace;
-      letter-spacing: .45em; transform: rotate(-13deg) skewX(-10deg);
-      mask-image: radial-gradient(ellipse, #000 20%, #0009 54%, transparent 75%);
-    }
-    .sequence b { color: #ffe59a; font-weight: inherit }
+    .sequence { z-index: -3; background: #101719 url("media/computational/renalase-fad.webp") center / cover no-repeat }
+    .computational video.pocket { object-position: 44% center }
     .copy {
       width: 100%; text-shadow: 0 2px 8px #000, 0 1px 22px #010508;
       position: relative; transition: opacity var(--glide), transform var(--glide);
@@ -76,11 +65,6 @@
     .copy::before {
       content: ""; position: absolute; inset: -62% -10%; z-index: -1;
       background: radial-gradient(ellipse, #03060885, transparent 69%);
-    }
-    .status {
-      position: absolute; bottom: calc(100% + .95rem); left: 0; right: 0;
-      color: #f3d19e; text-transform: uppercase; font-size: .65rem;
-      font-weight: 500; letter-spacing: .18em;
     }
     h2 {
       color: var(--accent); font-weight: 300; font-size: clamp(1.15rem, 2.15vw, 2.25rem);
@@ -132,12 +116,10 @@
       header p { font-size: .61rem; line-height: 1.6; letter-spacing: .12em; margin-top: .3rem; text-wrap: balance }
       .panel { flex-basis: auto; min-height: 50svh; padding: 6rem 1rem 3rem }
       .computational { padding: 4.5rem 1rem 5.5rem }
-      .status { font-size: .58rem; bottom: calc(100% + .55rem) }
       .copy p { font-size: .95rem; margin: .6rem auto 1rem; max-width: 22em }
       h2 { font-size: clamp(1.04rem, 4.65vw, 1.55rem); letter-spacing: .065em }
       .enter { font-size: .63rem }
       .foot { display: none }
-      .sequence pre { font-size: clamp(1.45rem, 6.9vw, 2.5rem) }
       .motion { bottom: max(.9rem, env(safe-area-inset-bottom)) }
     }
     @media (hover: none) {
@@ -171,18 +153,9 @@
     </a>
 
     <a class="panel computational" href="computational.html">
-      <div class="sequence" aria-hidden="true"><pre>MAQVLIVGAG
-MTGSLCAALL
-RRQTSGPLYL
-AVWD<b>K</b>AED<b>S</b>G
-GRMTTACSPH
-NPQCTADLGA
-QYITCTPHYA
-<b>K</b>KHQRFYDEL
-LAYGVLRPLS</pre></div>
+      <div class="sequence" aria-hidden="true"></div>
       <div class="reel" aria-hidden="true"></div>
       <div class="copy">
-        <span class="status">Work in progress</span>
         <h2>Computational Biology</h2>
         <p>I use Python and machine learning to explore what protein sequences reveal about molecular contacts.</p>
         <span class="enter">View projects</span>
@@ -240,6 +213,7 @@ LAYGVLRPLS</pre></div>
         video.muted = video.loop = video.playsInline = true;
         video.preload = 'auto';
         if (clip.portrait) video.classList.add('portrait');
+        if (clip.pocket) video.classList.add('pocket');
         video.onerror = () => {
           if (pending !== clip) return;
           video.remove();
@@ -271,9 +245,10 @@ LAYGVLRPLS</pre></div>
     }
     const players = [reel(document.querySelector('.structural'), structural)];
     optionalMedia().then(available => {
-      const clips = ['hub-01.mp4', 'hub-02.mp4', 'hub-03.mp4'].filter(available).map(file => ({
-        file: 'media/computational/' + file, name: 'Computational biology', seconds: 6
-      }));
+      const clips = [
+        { file: 'hub-01.mp4', name: 'Human renalase', seconds: 3 },
+        { file: 'hub-02.mp4', name: 'Ser39 and FAD', seconds: 5, pocket: true }
+      ].filter(clip => available(clip.file)).map(clip => ({...clip, file: 'media/computational/' + clip.file}));
       if (clips.length) players.push(reel(document.querySelector('.computational'), clips));
     });
     function update() {

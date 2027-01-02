@@ -28,7 +28,7 @@
     a:hover, button:hover, summary:hover { color: white; text-decoration-color: var(--accent) }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
     .choices { display: flex; align-items: center; flex-wrap: wrap }
-    .choices, summary, table { font-family: var(--sans); font-size: .84rem }
+    .choices, summary { font-family: var(--sans); font-size: .84rem }
     h2 { font-weight: 400; line-height: 1.15; text-wrap: balance }
     .project-index { --menu-background: #1e2529 }
     @media (min-width: 641px) {
@@ -46,7 +46,6 @@
     }
     article p + p { margin-top: 1rem }
     .story, figcaption { color: #d7d6db }
-    .comparison { margin-top: 1rem }
     strong { font-weight: 500; color: var(--accent); white-space: nowrap }
     .image-link, figure img, video { display: block; width: 100%; height: auto }
     .image-link {
@@ -64,14 +63,66 @@
     .credit { margin-top: .7rem; font: .82rem/1.6 var(--sans); color: var(--muted) }
     details { margin-top: 1.3rem }
     summary { cursor: pointer; color: var(--accent); padding: .4rem 0 }
-    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+    .notes { color: #c6c8ce; font-size: .94rem; margin-top: .75rem }
+    #esm2 { display: block; padding-bottom: 1.8rem }
+    .cover {
+      display: flex; align-items: center; min-height: clamp(345px, 37vw, 430px);
+      background: linear-gradient(90deg,#100f13 0%,#100f13 32%,#100f1399 50%,transparent 75%),
+                  url("media/computational/renalase-ser39.webp") right center / auto 100% no-repeat;
+      border-radius: 7px;
+    }
+    .cover > div { max-width: 51%; padding: 2rem 0 }
+    .cover h2 { font-size: clamp(2.3rem,4.1vw,3.55rem); max-width: 15ch; line-height: 1.05; letter-spacing: -.034em }
+    .cover p { max-width: 27rem; text-wrap: pretty; color: var(--ink) }
+    .cover .tools { color: var(--muted); font: 500 .76rem/1.6 var(--sans); letter-spacing: .045em }
+    #esm2 section { margin-top: clamp(2.8rem,6vw,5rem); color: var(--copy) }
+    #esm2 h3 { color: var(--ink); margin: 0 0 1rem; font: 400 clamp(1.6rem, 2.65vw, 2.08rem)/1.14 var(--serif); letter-spacing: -.02em; text-wrap: balance }
+    .study-row { display: grid; grid-template-columns: 4fr 5fr; gap: 1.8rem clamp(1.8rem,4.6vw,4rem) }
+    .study-row > * { min-width: 0 }
+    #esm2 details p { color: var(--muted); font-size: 1rem; margin-top: .6rem }
+    #esm2 details figure { margin-top: 1rem }
+    #esm2 .choices { column-gap: 1.3rem; row-gap: 0 }
+    .choices button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .38em }
+    #esm2 figcaption { max-width: 48rem }
+    #esm2 .structure-study > p, .limits { max-width: 48rem }
+    #esm2 .structure-study figure { margin-top: 1.4rem }
+    #esm2 .film video { border-radius: 6px; aspect-ratio: 16/9; margin-bottom: .75rem }
+    #esm2 details figcaption { margin-top: .65rem }
+    #results img { aspect-ratio: auto }
+    #results .choices { margin-top: 0 }
+    #results figcaption { margin-top: 1rem }
+    #esm2 table { width:100%; margin-top:1rem; font: .82rem var(--sans); font-variant-numeric: tabular-nums }
     td, th { text-align: right; font-weight: 400; padding: .45rem .5rem }
     td:first-child, th:first-child { text-align: left }
     th { color: var(--muted) }
     tbody tr:nth-child(odd) { background: #ffffff08 }
-    .notes { color: #c6c8ce; font-size: .94rem; margin-top: .75rem }
-    .extra { grid-column: 1/-1; max-width: 850px; width: 100%; margin-inline: auto }
-    .extra figcaption { margin-top: .85rem }
+
+    #molecule .image-link { position: relative }
+    #molecule .key {
+      display: flex; gap: .45rem; align-items: center; font: .78rem var(--sans);
+      color: var(--muted); margin: .6rem 0 .85rem;
+    }
+    #molecule .key::before { content: "Score"; margin-right: .3rem }
+    #molecule .key i { width: 7.5rem; height: .55rem; background: linear-gradient(90deg,#35353d,#258967,#bcf5d7) }
+    @media (max-width: 810px) {
+      .study-row { grid-template-columns: 1fr }
+      .cover { min-height: 315px; background-size: cover, auto 100%; background-position: center, 10% center }
+      .cover > div { max-width: 60% }
+      .cover h2 { font-size: clamp(2rem,5vw,2.5rem) }
+    }
+    @media (max-width: 640px) {
+      .cover {
+        display:block; padding-top: 47%; min-height: 0;
+        background: url("media/computational/renalase-ser39.webp") center top / 100% auto no-repeat;
+        position: relative; isolation: isolate;
+      }
+      .cover::before { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 16/9; z-index: -1;
+        background: linear-gradient(transparent 56%,#100f13 99%) }
+      .cover > div { padding: 0; max-width: 100% }
+      .cover h2 { font-size: clamp(2rem,8.5vw,2.6rem); margin-bottom: .85rem }
+      #esm2 .choices { column-gap: 1rem }
+      #esm2 .choices button { font-size: .79rem }
+    }
     [hidden] { display: none !important }
     #contact-explorer { --accent: #e5ba89 }
     .links { color: var(--accent); display: flex; flex-wrap: wrap; gap: 1.5rem; font: .94rem var(--sans) }
@@ -79,10 +130,6 @@
     #contact-explorer img { aspect-ratio: 901/726; object-fit: contain }
     @media (max-width: 810px) {
       article { grid-template-columns: minmax(0,1fr) }
-      #esm2 .story { display: contents }
-      #esm2 .opening { order: -2 }
-      #esm2 figure:first-of-type { order: -1 }
-      .comparison { margin: 0 }
       .story { max-width: 42rem }
     }
     @media (max-width: 440px) {
@@ -118,16 +165,26 @@
     </nav>
 
     <article id="esm2">
-      <div class="story">
-        <div class="opening">
-          <h2>Two lysines, one recorded contact</h2>
-          <p>In human renalase, Lys35 has a recorded contact with the cofactor FAD. Lys71 doesn’t. A classifier that sees only the amino acid letter gives both lysines the same score.</p>
+      <div class="cover">
+        <div>
+          <h2>Predicting ligand contacts with ESM-2</h2>
+          <p>Can a classifier find the amino acids that touch a small molecule using just a protein’s sequence?</p>
+          <p class="tools">Python · PyTorch · Logistic regression · Blender</p>
         </div>
-        <div class="comparison">
-        <p>I compared that baseline with classifiers using three layers of ESM-2, a model trained on protein sequences. I kept ESM-2 fixed and trained each classifier on the same 25 human proteins.</p>
-        <p>On six held-out proteins, layer 6 ranked recorded contacts highest overall. It reached <strong>54.83%</strong> average precision, compared with <strong>16.74%</strong> for the baseline.</p>
-        <details>
-          <summary>Results and limitations</summary>
+      </div>
+
+      <section class="study-row">
+        <div>
+          <h3>What does the sequence add?</h3>
+          <p>Two lysines in human renalase caught my attention. Lys35 touches a molecule called FAD in the experimental structure. Lys71 sits much farther away. A model that only sees the letter K gives them identical scores.</p>
+          <p>I tested whether the surrounding sequence helps. I trained four logistic regression classifiers on the same 25 human proteins. One used amino acid identity. The others used information from different layers of ESM-2, a model trained on protein sequences.</p>
+          <p>On six held-out proteins, layer 6 reached <strong>54.83%</strong> pooled average precision, compared with <strong>16.74%</strong> for identity alone.</p>
+          <details>
+            <summary>How I trained and tested the classifiers</summary>
+            <p>For each amino acid, ESM-2 produced a list of 320 numbers describing it in context. I kept ESM-2 fixed and trained a separate classifier for each of layers 1, 3 and 6.</p>
+            <p>Each ESM-2 classifier learned 320 weights and one bias. After standardizing each feature using the fitting data, I multiplied each number by its weight, summed the products and added the bias. A sigmoid converted that sum into a score between 0 and 1.</p>
+            <p>I kept proteins linked by shared Pfam families together, including indirect links. After validation I refit each model on the same 7,030 labelled positions from 21 training and four validation proteins. I kept six proteins from four other groups for testing.</p>
+            <p>I used published LIGYSIS contacts with any included small molecule. I kept residues with unknown labels in the sequence but left them out of training targets and evaluation.</p>
           <table aria-label="Average precision on the six test proteins">
             <thead><tr><th>Input</th><th>Pooled AP</th><th>Macro AP</th></tr></thead>
             <tbody>
@@ -137,40 +194,73 @@
               <tr><td>Layer 6</td><td>54.83%</td><td>55.47%</td></tr>
             </tbody>
           </table>
-          <p class="notes">Average precision (AP) rewards ranking recorded contacts early. My primary measure pooled 1,619 scored positions, including 209 recorded contacts. Macro AP averages the six individual protein scores.</p>
-          <p class="notes">The six proteins came from just four groups held out by Pfam family. I chose the three examples shown here after scoring. The classifiers received no coordinates or ligand identity, so the scores cannot tell us how far a residue is from FAD or whether it binds a specific molecule.</p>
-          <p class="notes">Sources &nbsp; <a href="https://www.compbio.dundee.ac.uk/ligysis/">LIGYSIS contacts</a> · <a href="https://www.uniprot.org/uniprotkb/Q5VYX0/entry">Renalase sequence</a> · <a href="https://huggingface.co/biohub/esm2_t6_8M_UR50D">ESM-2</a></p>
-        </details>
+            <p>Macro AP gives each protein equal weight by averaging the six separate AP values. I added this check after testing.</p>
+          </details>
         </div>
-      </div>
+        <figure id="results">
+          <div class="choices" role="group" aria-label="Compare results">
+            <button type="button" aria-pressed="true" data-view="layers">By layer</button>
+            <button type="button" aria-pressed="false" data-view="proteins">By protein</button>
+            <button type="button" aria-pressed="false" data-view="curve">Precision and recall</button>
+          </div>
+          <img src="media/computational/layer-comparison.png" width="2100" height="1095" alt="Pooled average precision was 16.74% for identity, 40.53% for layer 1, 42.43% for layer 3 and 54.83% for layer 6.">
+          <figcaption aria-live="polite"><span>Average precision rewards finding recorded contacts early in a ranking. I ranked all 1,619 test positions together. Of those, 209 had a recorded contact.</span></figcaption>
+        </figure>
+      </section>
 
-      <figure>
-        <img id="structure" src="media/computational/3QJ4_B_Lys35_FAD401_min-distance_v01.png" width="1339" height="810" alt="Lys35 backbone nitrogen to FAD N3A, 3.087 Å">
-        <div class="choices" role="group" aria-label="Choose a residue">
-          <button type="button" aria-pressed="true" data-view="Lys35">Lys35</button>
-          <button type="button" aria-pressed="false" data-view="Ser39">Ser39</button>
-          <button type="button" aria-pressed="false" data-view="Lys71">Lys71</button>
+      <section class="structure-study">
+        <h3>Where the high scores land in renalase</h3>
+        <p>I mapped each score back onto the experimental structure in Blender. Switch between identity and layer 6 to see what changes when the classifier gets sequence context. The protein stays in the same orientation.</p>
+        <figure id="molecule">
+          <img src="media/computational/renalase-layer6.webp" width="1920" height="1080" loading="lazy" alt="Layer 6 scores mapped onto human renalase. A cluster of bright mint residues surrounds the central pocket.">
+          <div class="choices" role="group" aria-label="Choose a renalase view">
+            <button type="button" aria-pressed="false" data-view="identity">Identity</button>
+            <button type="button" aria-pressed="true" data-view="layer6">Layer 6</button>
+            <button type="button" aria-pressed="false" data-view="surface">Surface</button>
+            <button type="button" aria-pressed="false" data-view="fad">Show FAD</button>
+            <button type="button" aria-pressed="false" data-view="contacts">Recorded contacts</button>
+            <button type="button" aria-pressed="false" data-view="serine">Ser39</button>
+          </div>
+          <div class="key" aria-label="Classifier score from zero to one">0<i></i>1</div>
+          <figcaption aria-live="polite"><span>Layer 6 gives Lys35 a score of 0.978 and Lys71 a score of 0.007. Both are lysines, but they appear in different sequence contexts.</span></figcaption>
+          <p class="credit">Human renalase · <a href="https://www.rcsb.org/structure/3QJ4">PDB 3QJ4</a>, chain B · Blender and Molecular Nodes</p>
+        </figure>
+        <figure class="film" hidden>
+          <video controls muted playsinline preload="metadata" poster="media/computational/renalase-fad.webp" data-file="renalase.mp4" aria-label="Renalase score comparison and Ser39 close-up"></video>
+          <figcaption>My 20-second animation follows the scores from the whole protein into the FAD pocket.</figcaption>
+        </figure>
+      </section>
+
+      <section class="study-row">
+        <div>
+          <h3>The tenth prediction was a mistake</h3>
+          <p>The first nine residues in the layer 6 ranking for renalase all had recorded contacts. The tenth was Ser39. It scored <strong>0.835</strong>, but had no recorded contact. Including it dropped precision from 9/9 to 9/10. Recall stayed at 9/41.</p>
+          <p>I opened the structure in ChimeraX to see where Ser39 actually sat. The nearest pair of heavy atoms was <strong>5.915 Å</strong> apart. I kept the original label and counted the error.</p>
+          <details>
+            <summary>See the scores along the sequence</summary>
+            <figure>
+              <img src="media/computational/renalase-scores.png" alt="Identity and layer 6 scores along 342 sequence positions, with the recorded contacts aligned below and positions 28 to 80 enlarged." width="2100" height="1530" loading="lazy">
+              <figcaption>Of 342 positions, 332 had enough evidence to score. I chose these three examples after seeing the results.</figcaption>
+            </figure>
+          </details>
         </div>
-        <figcaption aria-live="polite">
-          <span>Lys35 · 3.087 Å to FAD. Layer 6 scored it 0.978. The identity baseline gave both lysines 0.072.</span>
-          <p class="notes">I measured the shortest distance between non-hydrogen atoms in ChimeraX. The views use different zoom levels.</p>
-          <p class="credit">Human renalase, chain B · <a href="https://www.rcsb.org/structure/3QJ4">PDB 3QJ4</a></p>
-        </figcaption>
-      </figure>
+        <figure id="measurements">
+          <img id="structure" src="media/computational/3QJ4_B_Ser39_FAD401_min-distance_v01.png" loading="lazy" alt="Ser39 backbone carbon to FAD O3B, 5.915 Å">
+          <div class="choices" role="group" aria-label="Choose a residue">
+            <button type="button" aria-pressed="false" data-view="Lys35">Lys35</button>
+            <button type="button" aria-pressed="true" data-view="Ser39">Ser39</button>
+            <button type="button" aria-pressed="false" data-view="Lys71">Lys71</button>
+          </div>
+          <figcaption aria-live="polite"><span>Ser39 · 5.915 Å to FAD. I measured the shortest distance between non-hydrogen atoms. Each view uses a different zoom level.</span></figcaption>
+        </figure>
+      </section>
 
-      <!-- Optional media appear only when their files are ready. -->
-      <figure class="extra" hidden>
-        <video controls muted playsinline preload="metadata" data-file="renalase.mp4" aria-label="Renalase and FAD in Blender"></video>
-        <figcaption>Human renalase and FAD. My Blender view of the deposited structure, PDB 3QJ4.</figcaption>
-      </figure>
-      <figure class="extra" hidden>
-        <img data-file="layer-comparison.png" alt="Pooled average precision for the baseline and three ESM-2 layers. Exact scores are in Results and limitations.">
-        <figcaption>Average precision on the same 1,619 test positions for each classifier.</figcaption>
-      </figure>
-      <figure class="extra" hidden>
-        <video controls muted playsinline preload="metadata" data-file="precision-recall.mp4" aria-label="Precision and recall across the combined test ranking"></video>
-        <figcaption>How precision and recall change as more positions enter the ranking. Tied scores enter together.</figcaption>
-      </figure>
+      <section class="limits">
+        <h3>What I can conclude</h3>
+        <p>On this test set, the linear classifier made the best use of layer 6 among the inputs I tested to rank recorded contacts. Six proteins from four family groups leave a lot of uncertainty about other proteins. ESM-2 may also have seen these sequences during pretraining.</p>
+        <p>The classifiers saw only the protein sequence. Swapping FAD for another molecule would leave every score unchanged. The scores can’t tell me which molecule binds or how strongly.</p>
+        <p class="credit">Sources &nbsp; <a href="https://zenodo.org/records/14645504">LIGYSIS v2</a> · <a href="https://www.uniprot.org/uniprotkb/Q5VYX0/entry">UniProt Q5VYX0</a> · <a href="https://huggingface.co/biohub/esm2_t6_8M_UR50D">ESM-2 8M</a></p>
+      </section>
     </article>
 
     <article id="contact-explorer">
@@ -223,14 +313,15 @@
 
     const media = 'media/computational/';
     function gallery(section, views) {
-      const figure = document.querySelector(section + ' figure');
+      const figure = document.querySelector(section);
       const image = figure.querySelector('img');
       const text = figure.querySelector('figcaption span');
       const choices = figure.querySelectorAll('[data-view]');
-      views[choices[0].dataset.view] = [image.getAttribute('src'), image.alt, text.textContent];
+      views[figure.querySelector('[aria-pressed="true"]').dataset.view] = [image.getAttribute('src'), image.alt, text.textContent];
       for (const button of choices) {
         button.onclick = () => {
           const [src, alt, caption] = views[button.dataset.view];
+          if (figure.id === 'molecule') figure.querySelector('.key').hidden = button.dataset.view === 'contacts';
           image.alt = alt;
           image.src = src;
           text.textContent = caption;
@@ -238,13 +329,31 @@
         };
       }
     }
-    gallery('#esm2', {
-      Ser39: [media + '3QJ4_B_Ser39_FAD401_min-distance_v01.png', 'Ser39 backbone carbon to FAD O3B, 5.915 Å',
-        'Ser39 · 5.915 Å to FAD. Layer 6 ranked it tenth in renalase with a score of 0.835, even though there was no recorded contact.'],
-      Lys71: [media + '3QJ4_B_Lys71_FAD401_min-distance_v01.png', 'Lys71 backbone nitrogen to FAD O2, 15.926 Å',
-        'Lys71 · 15.926 Å to FAD. Its layer 6 score was 0.007. Like Ser39, it had no recorded contact in this structure.']
+    gallery('#results', {
+      proteins: [media + 'ap-by-protein.png', 'Average precision by test protein for all four classifiers.',
+        'Layer 6 beat identity on all six proteins. On zeta-crystallin, layer 1 led with 52.97% average precision, ahead of layer 6 at 50.68%.'],
+      curve: [media + 'precision-recall.png', 'Precision and recall curves for the four classifiers, with 12.91% of test positions labelled as contacts.',
+        'Reading left to right, the model includes more residues as possible contacts. Recall measures how many recorded contacts it finds. Precision measures what fraction of its picks have a recorded contact.']
     });
-    gallery('#contact-explorer', {
+    gallery('#molecule', {
+      identity: [media + 'renalase-identity.webp', 'A mostly graphite ribbon shows the amino acid identity scores.',
+        'The baseline gives every lysine 0.072. Even its highest score is only 0.176, so the colours look similar on the shared scale.'],
+      surface: [media + 'renalase-surface.webp', 'Layer 6 scores on the surface of renalase.',
+        'Here I switched from a ribbon to a surface to see where the higher scores cluster around the pocket.'],
+      fad: [media + 'renalase-fad.webp', 'The cofactor FAD sits among several high-scoring residues in renalase.',
+        'I added FAD from the experimental structure after scoring. The classifier used only the sequence.'],
+      contacts: [media + 'renalase-contacts.webp', 'Recorded contacts highlighted in ivory on renalase.',
+        'The ivory highlights mark the 41 recorded contact positions. This view shows the labels used to evaluate the ranking.'],
+      serine: [media + 'renalase-ser39.webp', 'Ser39 and the dashed distance line to FAD in a close-up of renalase.',
+        'The dashed line marks the 5.915 Å gap between Ser39 and FAD. Ser39 was the first false positive in the layer 6 ranking for this protein.']
+    });
+    gallery('#measurements', {
+      Lys35: [media + '3QJ4_B_Lys35_FAD401_min-distance_v01.png', 'Lys35 backbone nitrogen to FAD N3A, 3.087 Å',
+        'Lys35 · 3.087 Å to FAD. This lysine had a recorded contact and a layer 6 score of 0.978.'],
+      Lys71: [media + '3QJ4_B_Lys71_FAD401_min-distance_v01.png', 'Lys71 backbone nitrogen to FAD O2, 15.926 Å',
+        'Lys71 · 15.926 Å to FAD. This lysine had no recorded contact and a layer 6 score of 0.007.']
+    });
+    gallery('#contact-explorer figure', {
       contacts: [media + 'explorer-contacts.png', 'Chain A contact table for imatinib at a 4 Å cutoff with CSV export',
         'At a 4 Å cutoff, the closest atom pair between Thr315 and imatinib is 2.883 Å apart. Eleven atom pairs meet the cutoff. These distances describe the geometry of this structure.']
     });

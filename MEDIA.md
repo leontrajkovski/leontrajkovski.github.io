@@ -1,27 +1,22 @@
-# Portfolio media
+# Computational biology media
 
-Keep computational biology exports in [media/computational/](media/computational/). Filenames are case-sensitive. The pages show complete sections with or without the optional media.
+The ESM-2 section lives at `computational.html#esm2`. Use [media/computational/](media/computational/) for web copies. Keep full-resolution sources and frame sequences in the research project.
 
-## Optional additions
+## Video slots
 
-| File | Location | Format |
-| --- | --- | --- |
-| `hub-01.mp4` | Computational Biology panel, first clip | Silent 6-second loop |
-| `hub-02.mp4` | Second clip | Silent 6-second loop |
-| `hub-03.mp4` | Third clip | Silent 6-second loop |
-| `renalase.mp4` | Below the three renalase measurements | Blender view of PDB 3QJ4 |
-| `layer-comparison.png` | Below the structure clip | Pooled average precision across four inputs |
-| `precision-recall.mp4` | Below the chart | Precision and recall across the pooled ranking |
+| File | Use |
+| --- | --- |
+| `hub-01.mp4` | Clean renalase orbit, 3 seconds |
+| `hub-02.mp4` | Clean Ser39 push-in, 5 seconds |
+| `renalase.mp4` | Labelled 20-second film with playback controls on the study page |
 
-Use H.264 MP4. Keep hub subjects in the centre of a square frame, about 1080 × 1080, because the panels crop differently on hover and on phones. Use 1920 × 1080 for project videos. Export the comparison chart at 1600 pixels wide or larger. Update captions and alternative text in computational.html if the subject changes.
+Export silent H.264, 1920 × 1080, 30 fps. The hub crops each clip to the panel on desktop and mobile. The fallback is `renalase-fad.webp`. GitHub Pages builds the optional video list from files.txt.
 
-The right panel cycles through whichever hub clips are present. Its fallback shows the first 90 residues of human renalase ([UniProt Q5VYX0](https://www.uniprot.org/uniprotkb/Q5VYX0/entry)), highlighting positions 35, 39 and 71. The structural panel uses the five existing video files in the repository root.
+## Figures
 
-## Adding still images
+The model comparison uses `layer-comparison.png`, `ap-by-protein.png` and `precision-recall.png`. The sequence detail uses `renalase-scores.png`. The matched Blender gallery uses six clean WebP files at 1920 × 1080. Keep the same orientation and colour scale for the two classifiers. Ivory indicates recorded contacts only in the reference view.
 
-Place each new `<img>` directly inside a `<figure>` in `computational.html`, with descriptive alt text and a caption. The page automatically opens these images in the Structural Biology viewer. The slot for `layer-comparison.png` is already wired up. Keep the figure free of direct links to image files so a click stays on the project page.
-
-When previewing, open a figure, zoom, then click beside it or press Escape. Check that the same project and selected view are still visible.
+The shared viewer supports zoom, backdrop click and Escape. For new galleries, put each image directly inside a figure with alt text and a caption. Test every choice after changing the media.
 
 ## Current images
 
@@ -32,7 +27,3 @@ When previewing, open a figure, zoom, then click beside it or press Escape. Chec
 | `3QJ4_B_Lys71_FAD401_min-distance_v01.png` | ChimeraX, Lys71 N to FAD O2 |
 | `explorer-structure.png` | [Contact Explorer](https://github.com/leontrajkovski/protein-ligand-contact-explorer) · structure.png |
 | `explorer-contacts.png` | Contact Explorer · contacts.png |
-
-## Preview and publish
-
-Open index.html locally. After adding files, refresh the page and check the crop and captions. The local version tries optional filenames directly, so a browser may report missing files for unused slots. On GitHub Pages, Jekyll generates the list in files.txt to skip those requests. Commit and push the new media when ready. The “Work in progress” text can be removed from index.html independently of the videos.
